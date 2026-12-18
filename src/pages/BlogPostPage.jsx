@@ -1,5 +1,5 @@
 import { blogEntries } from '../data/blogPages'
-import { getMarkdownOutline, renderMarkdownToHtml } from './BlogPage'
+import { getMarkdownOutline, renderMarkdownToHtml } from '../lib/markdown'
 
 function getCurrentSlug() {
   const [, maybeSlug] = window.location.pathname.split('/').filter(Boolean)

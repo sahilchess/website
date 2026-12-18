@@ -1,4 +1,4 @@
-import { aboutLanguageBadges } from './shared'
+const aboutLanguageBadges = ['<html>', '>>> py', '{ style }', 'C++']
 
 export const aboutPageData = {
   title: 'about',

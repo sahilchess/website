@@ -10,7 +10,10 @@ export default function PageHeader({
     <header className={`hero-panel ${slim ? 'hero-panel-slim' : ''}`}>
       <div className="hero-copy">
         {/* Main page title. */}
-        <h1 className={`page-title ${slim ? 'page-title-slim' : ''}`}>{title}</h1>
+        <h1 className={`page-title ${slim ? 'page-title-slim' : ''}`}>
+          {title}
+          <span className="title-cursor" aria-hidden="true" />
+        </h1>
         {/* Optional supporting description under the title. */}
         {description ? <p className="hero-text">{description}</p> : null}
         {/* Optional action buttons below the hero text. */}

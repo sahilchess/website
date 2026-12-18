@@ -6,16 +6,16 @@ export default function NotFoundPage() {
     <>
       <PageHeader
         description={notFoundPageData.description}
-        eyebrow={notFoundPageData.eyebrow}
         slim
         title={notFoundPageData.title}
       />
 
       <section className="section-block">
-        <article className="panel spotlight-panel text-center-panel">
-          <h3>{notFoundPageData.heading}</h3>
-          <p>{notFoundPageData.message}</p>
-        </article>
+        <h2 className="section-label">{notFoundPageData.heading}</h2>
+        <p className="about-body-text">{notFoundPageData.message}</p>
+        <p className="section-more">
+          <a href="/home">back home →</a>
+        </p>
       </section>
     </>
   )

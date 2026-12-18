@@ -67,10 +67,6 @@ export default function App() {
       <div className="site-frame">
         <Page />
       </div>
-      {/* The Latin footer sits in the same bottom-aligned spot on every page. */}
-      <footer className="site-footer">
-        <p className="site-footer-quote">Aut viam inveniam aut faciam</p>
-      </footer>
     </main>
   )
 }

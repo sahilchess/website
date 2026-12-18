@@ -4,31 +4,36 @@ import { findMePageData } from '../data/pages/findMe'
 export default function FindMePage() {
   return (
     <>
-      {/* Find-me page replaces the older contact page name. */}
       <PageHeader
         description={findMePageData.description}
-        eyebrow={findMePageData.eyebrow}
         slim
         title={findMePageData.title}
       />
 
       <section className="section-block">
-        <article className="panel contact-panel">
-          <p>{findMePageData.introduction}</p>
-          <div className="hero-actions">
-            {findMePageData.links.map((link) => (
+        <p className="section-note">{findMePageData.introduction}</p>
+        <ul className="link-list">
+          {findMePageData.links.map((link, index) => (
+            <li key={link.label}>
               <a
-                className={`button button-${link.variant}`}
+                className="link-row"
                 href={link.href}
-                key={link.label}
                 rel={link.external ? 'noreferrer' : undefined}
+                style={{ '--row-index': index }}
                 target={link.external ? '_blank' : undefined}
               >
-                {link.label}
+                <span className="link-main">
+                  <span className="link-title">
+                    {link.label}
+                    {link.external ? (
+                      <span className="link-arrow" aria-hidden="true">↗</span>
+                    ) : null}
+                  </span>
+                </span>
               </a>
-            ))}
-          </div>
-        </article>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   )
