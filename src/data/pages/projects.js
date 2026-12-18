@@ -1,5 +1,5 @@
 // Single source of truth for every project shown on the site.
-// `featured` items surface on the home page; everything renders on /projects.
+// Ordered most to least technical. `featured` items surface on the home page.
 export const projectCategories = [
   { label: 'All', key: 'all' },
   { label: 'Hardware', key: 'hardware' },
@@ -36,13 +36,12 @@ export const projects = [
     repoUrl: 'https://github.com/sahilchess/keystone',
   },
   {
-    slug: 'pokemon-hackpad',
-    title: 'Pokemon Hackpad',
+    slug: 'the-flying-charizard',
+    title: 'The Flying Charizard',
     category: 'hardware',
-    featured: true,
     description:
-      'a 5-key macropad with a rotary encoder and SK6812 mini RGB LEDs, running KMK firmware',
-    repoUrl: 'https://github.com/sahilchess/Pokemon-Hackpad',
+      'a custom stm32-based flight controller PCB with charizard artwork etched into the board layers',
+    repoUrl: 'https://github.com/sahilchess/The-Flying-Charizard',
   },
   {
     slug: 'pokemon-devboard',
@@ -74,6 +73,15 @@ export const projects = [
     repoUrl: 'https://github.com/sahilchess/USB-HUB-1.0',
   },
   {
+    slug: 'pokemon-hackpad',
+    title: 'Pokemon Hackpad',
+    category: 'hardware',
+    featured: true,
+    description:
+      'a 5-key macropad with a rotary encoder and SK6812 mini RGB LEDs, running KMK firmware',
+    repoUrl: 'https://github.com/sahilchess/Pokemon-Hackpad',
+  },
+  {
     slug: 'retro-gas-pump',
     title: 'Retro Gas Pump',
     category: 'hardware',
@@ -82,23 +90,14 @@ export const projects = [
     repoUrl: 'https://github.com/sahilchess/retro-gas-pump',
   },
   {
-    slug: 'santa-card',
-    title: 'Santa Card',
+    slug: 'engineering-cad',
+    title: 'Engineering CAD Practice',
     category: 'hardware',
-    description:
-      'a hacker card that doubles as a christmas tree PCB, built for hack club advent',
-    repoUrl: 'https://github.com/sahilchess/SantaCard',
-  },
-  {
-    slug: 'pencil-sharpener',
-    title: 'Pencil Sharpener',
-    category: 'hardware',
-    description:
-      'a parametric pencil sharpener assembly for the science olympiad engineering CAD event',
-    repoUrl: 'https://github.com/sahilchess/pencil-sharpener',
+    description: 'caster wheel and sign post cad models with onshape and thingiverse links',
+    repoUrl: 'https://github.com/sahilchess/Test-1-2-Engineering-Cad',
   },
 
-  // ---- games ----
+  // ---- game dev ----
   {
     slug: 'godotchess',
     title: 'Godot Chess',
@@ -107,18 +106,18 @@ export const projects = [
     repoUrl: 'https://github.com/sahilchess/GodotChess',
   },
   {
-    slug: 'platformer',
-    title: 'Platformer',
+    slug: 'hackcraft',
+    title: 'Hackcraft',
     category: 'games',
-    description: 'a 2D platformer built in Godot',
-    repoUrl: 'https://github.com/sahilchess/platformer',
+    description: 'a minecraft-style voxel game written in Java',
+    repoUrl: 'https://github.com/sahilchess/hackcraft',
   },
   {
-    slug: 'fake-sonic-platformer',
-    title: 'Fake Sonic Platformer',
+    slug: 'dino-game',
+    title: 'Dino Game',
     category: 'games',
-    description: 'a sonic-looking character platformer',
-    repoUrl: 'https://github.com/sahilchess/fake-sonic-platformer',
+    description: 'a chrome-dino-style endless runner in C++',
+    repoUrl: 'https://github.com/sahilchess/dino_game',
   },
   {
     slug: 'whack-a-stelle',
@@ -136,51 +135,29 @@ export const projects = [
     repoUrl: 'https://github.com/sahilchess/FlappyBird',
   },
   {
-    slug: 'fruity-frenzy',
-    title: 'Fruity Frenzy',
-    category: 'games',
-    description:
-      'a platformer where you bounce through orchard zones collecting fruit while slimes patrol the platforms',
-    repoUrl: 'https://github.com/sahilchess/Fruity-Frenzy',
-  },
-  {
-    slug: 'dino-game',
-    title: 'Dino Game',
-    category: 'games',
-    description: 'a chrome-dino-style endless runner in C++',
-    repoUrl: 'https://github.com/sahilchess/dino_game',
-  },
-  {
-    slug: '3d-rubiks-cube',
-    title: '3D Rubik’s Cube',
-    category: 'games',
-    description: 'an interactive 3D rubik’s cube in the browser',
-    repoUrl: 'https://github.com/sahilchess/3D-rubix-cube',
-  },
-  {
-    slug: 'hackcraft',
-    title: 'Hackcraft',
-    category: 'games',
-    description: 'a minecraft-style voxel game written in Java',
-    repoUrl: 'https://github.com/sahilchess/hackcraft',
-  },
-  {
     slug: 'santas-sleigh-ride',
     title: 'Santa’s Sleigh Ride',
     category: 'games',
     description: 'a festive Godot game',
     repoUrl: 'https://github.com/sahilchess/santas-sleigh-ride',
   },
+  {
+    slug: 'fruity-frenzy',
+    title: 'Fruity Frenzy',
+    category: 'games',
+    description:
+      'my first game dev project: a platformer where you bounce through orchard zones collecting fruit while slimes patrol the platforms',
+    repoUrl: 'https://github.com/sahilchess/Fruity-Frenzy',
+  },
 
   // ---- web ----
   {
-    slug: 'pokemon-web-os',
-    title: 'Pokemon Web OS',
+    slug: 'mettle',
+    title: 'Mettle',
     category: 'web',
     featured: true,
-    description:
-      'a pokémon-themed web desktop OS built with vanilla html, css, and js, made for stardance',
-    repoUrl: 'https://github.com/sahilchess/Pokemon-Web-OS',
+    description: 'an ai-powered time tracking tool, written in TypeScript',
+    repoUrl: 'https://github.com/sahilchess/mettle',
   },
   {
     slug: 'story-generator',
@@ -194,22 +171,6 @@ export const projects = [
     linkLabel: 'play',
   },
   {
-    slug: 'mettle',
-    title: 'Mettle',
-    category: 'web',
-    featured: true,
-    description: 'an ai-powered time tracking tool, written in TypeScript',
-    repoUrl: 'https://github.com/sahilchess/mettle',
-  },
-  {
-    slug: 'brainbytes',
-    title: 'Brainbytes',
-    category: 'web',
-    description:
-      'a browser prototype exploring the space between an inferred intent and spoken words: signal in, speech out',
-    repoUrl: 'https://github.com/sahilchess/brainbytes',
-  },
-  {
     slug: 'gerber-online',
     title: 'Gerber Online',
     category: 'web',
@@ -218,20 +179,13 @@ export const projects = [
     repoUrl: 'https://github.com/sahilchess/gerber-online',
   },
   {
-    slug: 'hyperbole-high-school',
-    title: 'Hyperbole High School',
+    slug: 'pokemon-web-os',
+    title: 'Pokemon Web OS',
     category: 'web',
-    description: 'a fictional high school website experiment',
-    repoUrl: 'https://github.com/sahilchess/hyperbole-high-school',
-    link: 'https://sahilchess.github.io/hyperbole-high-school/',
-    linkLabel: 'visit',
-  },
-  {
-    slug: 'earth-website',
-    title: 'Earth Website',
-    category: 'web',
-    description: 'a website about earth',
-    repoUrl: 'https://github.com/sahilchess/earth-website',
+    featured: true,
+    description:
+      'a pokémon-themed web desktop OS built with vanilla html, css, and js, made for stardance',
+    repoUrl: 'https://github.com/sahilchess/Pokemon-Web-OS',
   },
   {
     slug: 'road-to-1100',
@@ -249,23 +203,21 @@ export const projects = [
       'brand site for an in-person teen boba meetup platform, hack club × boba drops',
     repoUrl: 'https://github.com/sahilchess/boba-bash-brand',
   },
+  {
+    slug: 'website',
+    title: 'This Website',
+    category: 'web',
+    description:
+      'the site you are looking at right now: react, vite, client-side routing, and entirely too many revisions',
+    repoUrl: 'https://github.com/sahilchess/website',
+  },
 
   // ---- experiments ----
-  {
-    slug: 'hacklet',
-    title: 'Hacklet',
-    category: 'experiments',
-    description:
-      'a seasonal page-chaos bookmarklet for hack club. run it and the whole page changes seasons',
-    repoUrl: 'https://github.com/sahilchess/hacklet',
-    link: 'https://hacklet.hackclub.com/',
-    linkLabel: 'try',
-  },
   {
     slug: 'pokemon-bot',
     title: 'Pokemon Bot',
     category: 'experiments',
-    description: 'a slack bot designed around pokemon',
+    description: 'my first slack bot, designed around pokemon',
     repoUrl: 'https://github.com/sahilchess/pokemon-bot',
   },
   {
@@ -274,13 +226,6 @@ export const projects = [
     category: 'experiments',
     description: 'posts community announcements after head review',
     repoUrl: 'https://github.com/sahilchess/broadcaster',
-  },
-  {
-    slug: 'arcade',
-    title: 'Arcade',
-    category: 'experiments',
-    description: 'all my code from the hack club summer program "arcade"',
-    repoUrl: 'https://github.com/sahilchess/arcade',
   },
   {
     slug: 'everyday-app-os',
@@ -299,33 +244,29 @@ export const projects = [
     repoUrl: 'https://github.com/sahilchess/USACO-Preparation-Tracker',
   },
   {
-    slug: 'wowki-alarm',
-    title: 'Wowki Alarm',
+    slug: 'arcade',
+    title: 'Arcade',
+    category: 'experiments',
+    description: 'all my code from the hack club summer program "arcade"',
+    repoUrl: 'https://github.com/sahilchess/arcade',
+  },
+  {
+    slug: 'hacklet',
+    title: 'Hacklet',
     category: 'experiments',
     description:
-      'an alarm clock first simulated in wokwi, then built for real on arduino and pico',
-    repoUrl: 'https://github.com/sahilchess/wowki-alarm',
+      'a seasonal page-chaos bookmarklet for hack club. run it and the whole page changes seasons',
+    repoUrl: 'https://github.com/sahilchess/hacklet',
+    link: 'https://hacklet.hackclub.com/',
+    linkLabel: 'try',
   },
   {
-    slug: 'orpheus-alarm',
-    title: 'Orpheus Alarm',
+    slug: 'brainbytes',
+    title: 'Brainbytes',
     category: 'experiments',
-    description: 'a free-time alarm build made for hack club arcade',
-    repoUrl: 'https://github.com/sahilchess/Orpheus-Alarm',
-  },
-  {
-    slug: 'touch-and-buzz',
-    title: 'Touch and Buzz',
-    category: 'experiments',
-    description: 'a pcb that buzzes when you touch it',
-    repoUrl: 'https://github.com/sahilchess/touch-and-buzz',
-  },
-  {
-    slug: 'buzz',
-    title: 'Buzz',
-    category: 'experiments',
-    description: 'a simple buzzer board. put batteries in, flip the switch, and it rings',
-    repoUrl: 'https://github.com/sahilchess/buzzz',
+    description:
+      'a browser prototype exploring the space between an inferred intent and spoken words: signal in, speech out. built for the new york academy of sciences',
+    repoUrl: 'https://github.com/sahilchess/brainbytes',
   },
   {
     slug: 'cps-test',
@@ -342,26 +283,32 @@ export const projects = [
     repoUrl: 'https://github.com/sahilchess/reaction-test',
   },
   {
-    slug: 'engineering-cad',
-    title: 'Engineering CAD Practice',
+    slug: 'python-calculator',
+    title: 'Python Calculator',
     category: 'experiments',
-    description: 'caster wheel and sign post cad models with onshape and thingiverse links',
-    repoUrl: 'https://github.com/sahilchess/Test-1-2-Engineering-Cad',
+    description: 'a command-line calculator, my first python project',
+    repoUrl: 'https://github.com/sahilchess/python-calculator',
   },
   {
-    slug: 'mayan-pyramids',
-    title: 'Mayan Pyramids',
+    slug: 'java-calculator-app',
+    title: 'Java Calculator App',
     category: 'experiments',
-    description: 'a mayan pyramid modeled in tinkercad',
-    repoUrl: 'https://github.com/sahilchess/Mayan-Pyramids-on-TinkerCAD',
+    description: 'a command-line calculator built in Java for practicing fundamentals',
+    repoUrl: 'https://github.com/sahilchess/Java-Calculator-App',
   },
   {
-    slug: 'forensics-test',
-    title: 'Forensics Analyzer',
+    slug: 'ts-calculator',
+    title: 'TS Calculator',
     category: 'experiments',
-    description:
-      'a python tool that classifies plastics, metals, and unknown lab samples for science olympiad',
-    repoUrl: 'https://github.com/sahilchess/forensics-test',
+    description: 'a calculator written in TypeScript',
+    repoUrl: 'https://github.com/sahilchess/TS-Calculator',
+  },
+  {
+    slug: 'codedex-checkpoint',
+    title: 'Codedex Checkpoint',
+    category: 'experiments',
+    description: 'an area calculator cli app, a checkpoint project from codedex',
+    repoUrl: 'https://github.com/sahilchess/Codedex-checkpoint-project',
   },
 ]
 
