@@ -1,4 +1,14 @@
-const aboutLanguageBadges = ['<html>', '>>> py', '{ style }', 'C++']
+const aboutLanguageBadges = [
+  '<html>',
+  '>>> py',
+  '{ style }',
+  'C++',
+  'console.log()',
+  'public class',
+  '.ino',
+  'cad',
+  'kicad',
+]
 
 export const aboutPageData = {
   title: 'about',
