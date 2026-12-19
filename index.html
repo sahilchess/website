@@ -4,13 +4,47 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#070402" />
+    <script>
+      try {
+        var t =
+          localStorage.getItem('theme') ||
+          (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+        document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
     <meta
       name="description"
-      content="Sahil Dasari — student and maker building hardware, games, and web things."
+      content="Sahil Dasari — student and maker. hardware, software, coder."
     />
+    <link rel="canonical" href="https://sahildasari.dev/" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sahil Dasari" />
+    <meta property="og:title" content="Sahil Dasari" />
+    <meta
+      property="og:description"
+      content="Student and maker. hardware, software, coder."
+    />
+    <meta property="og:url" content="https://sahildasari.dev/" />
+    <meta property="og:image" content="https://sahildasari.dev/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sahil Dasari" />
+    <meta
+      name="twitter:description"
+      content="Student and maker. hardware, software, coder."
+    />
+    <meta name="twitter:image" content="https://sahildasari.dev/og.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sahil Dasari",
+        "url": "https://sahildasari.dev/",
+        "sameAs": ["https://github.com/sahilchess"]
+      }
+    </script>
     <title>Sahil Dasari</title>
   </head>
   <body>

@@ -7,13 +7,24 @@
 
 :root {
   color-scheme: dark;
-  --bg: #000000;
+  --bg: #070402;
   --text: #f4f7ff;
   --muted: rgba(244, 247, 255, 0.78);
   --subtle: rgba(244, 247, 255, 0.52);
   --accent: #d77418;
   --accent-bright: #f28a2a;
   --line: rgba(84, 112, 176, 0.16);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #faf7f2;
+  --text: #1c1712;
+  --muted: rgba(28, 23, 18, 0.74);
+  --subtle: rgba(28, 23, 18, 0.5);
+  --accent: #b35f10;
+  --accent-bright: #8f4a0d;
+  --line: rgba(28, 23, 18, 0.14);
 }
 
 html {
@@ -23,9 +34,10 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: #070402;
+  background: var(--bg);
   color: var(--text);
   font-family: 'Afacad', sans-serif;
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
 a {
@@ -141,6 +153,33 @@ textarea {
 .topnav a.active .nav-label {
   max-width: calc(var(--nav-chars, 8) * 1ch + 0.5ch);
   opacity: 1;
+}
+
+.theme-toggle {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--subtle);
+  font-family: 'Google Sans Code', monospace;
+  font-size: clamp(0.9rem, 1.2vw, 1.15rem);
+  line-height: 1.1;
+  cursor: pointer;
+  opacity: 0.74;
+  transition: opacity 0.2s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  opacity: 1;
+  color: var(--accent);
+}
+
+:root[data-theme='light'] .project-row:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(179, 95, 16, 0.08),
+    transparent 70%
+  );
 }
 
 @keyframes nav-rise {

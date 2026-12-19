@@ -22,6 +22,13 @@ const pageMap = {
 }
 
 function getPageFromPath() {
+  const params = new URLSearchParams(window.location.search)
+  const restored = params.get('_p')
+  if (restored) {
+    // Arrived via the 404.html fallback on static hosting; restore the real URL.
+    window.history.replaceState({}, '', restored)
+  }
+
   const [first, second] = window.location.pathname.split('/').filter(Boolean)
 
   if (first === 'blog' && second) {

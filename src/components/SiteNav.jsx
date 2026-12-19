@@ -1,7 +1,23 @@
+import { useEffect, useState } from 'react'
 import { navItems } from '../data/pages/navigation'
 
 // Sidebar links only show the pages meant for primary navigation.
 export default function SiteNav({ currentPage }) {
+  const [theme, setTheme] = useState(
+    () => document.documentElement.dataset.theme || 'dark'
+  )
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    try {
+      localStorage.setItem('theme', theme)
+    } catch {}
+    const meta = document.querySelector('meta[name="theme-color"]')
+    if (meta) {
+      meta.setAttribute('content', theme === 'light' ? '#faf7f2' : '#070402')
+    }
+  }, [theme])
+
   function handleNavigate(event, href) {
     event.preventDefault()
     window.history.pushState({}, '', href)
@@ -27,6 +43,14 @@ export default function SiteNav({ currentPage }) {
           </a>
         )
       })}
+      <button
+        type="button"
+        className="theme-toggle"
+        onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+        aria-label="Toggle color theme"
+      >
+        theme:{theme === 'light' ? ' light' : ' dark'}
+      </button>
     </nav>
   )
 }
