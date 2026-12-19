@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import SiteNav from './components/SiteNav'
-import { pageTitles } from './data/pages/metadata'
+import Snowfall from './components/Snowfall'
+import { getRouteMeta } from './data/pages/metadata'
+import { applyRouteMeta } from './lib/headMeta'
 import {
   AboutPage,
   HomePage,
@@ -29,7 +31,11 @@ function getPageFromPath() {
     window.history.replaceState({}, '', restored)
   }
 
-  const [first, second] = window.location.pathname.split('/').filter(Boolean)
+  // Prerendered files are served as /projects.html etc. on some hosts.
+  const [first, second] = window.location.pathname
+    .replace(/(\/index)?\.html$/, '')
+    .split('/')
+    .filter(Boolean)
 
   if (first === 'blog' && second) {
     return 'blog-post'
@@ -61,13 +67,15 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    document.title = pageTitles[currentPage] ?? 'Home | Sahil Dasari'
+    applyRouteMeta(getRouteMeta(currentPage, window.location.pathname))
   }, [currentPage])
 
   const Page = pageMap[currentPage] ?? NotFoundPage
+  const isWinter = document.documentElement.dataset.season === 'winter'
 
   return (
     <main className="app-shell">
+      {isWinter && <Snowfall />}
       {/* Shared sidebar and brand mark stay mounted across all routes. */}
       <SiteNav currentPage={currentPage} />
       {/* The centered content area changes per page but shares the same shell. */}

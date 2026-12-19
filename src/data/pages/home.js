@@ -7,14 +7,14 @@ export const homePageData = {
 export const homeSections = {
   building: {
     label: 'building',
-    note: 'things i am actively working on right now',
+    note: 'on the bench right now',
   },
   projects: {
     label: 'projects',
-    note: 'a few favorites. the full list lives on the projects page',
+    note: 'a few favorites. everything else is on the projects page',
   },
   writing: {
     label: 'writing',
-    note: 'restarting the blog. posts will live here soon',
+    note: 'the blog is getting rebuilt. posts will show up here when it is back',
   },
 }

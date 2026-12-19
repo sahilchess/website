@@ -6,15 +6,33 @@
     <meta name="theme-color" content="#070402" />
     <script>
       try {
+        var root = document.documentElement
+        var stored = localStorage.getItem('theme')
         var t =
-          localStorage.getItem('theme') ||
-          (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
-        document.documentElement.dataset.theme = t
+          stored === 'light' || stored === 'dark'
+            ? stored
+            : matchMedia('(prefers-color-scheme: light)').matches
+              ? 'light'
+              : 'dark'
+        root.dataset.theme = t
+        // Seasonal styling layered on top of dark/light: Dec 1 through Jan 5.
+        var now = new Date()
+        var m = now.getMonth()
+        if (m === 11 || (m === 0 && now.getDate() <= 5)) root.dataset.season = 'winter'
+        var colors = {
+          dark: '#070402',
+          light: '#faf7f2',
+          'winter-dark': '#0d1f3c',
+          'winter-light': '#f3f7fc'
+        }
+        var key = root.dataset.season ? root.dataset.season + '-' + t : t
+        var meta = document.querySelector('meta[name="theme-color"]')
+        if (meta) meta.setAttribute('content', colors[key])
       } catch (e) {}
     </script>
     <meta
       name="description"
-      content="Sahil Dasari — student and maker. hardware, software, coder."
+      content="Sahil Dasari is a high school maker from Georgia who designs PCBs, builds robots and games, and ships almost all of it on GitHub."
     />
     <link rel="canonical" href="https://sahildasari.dev/" />
     <link rel="icon" href="/favicon.ico" />
@@ -22,20 +40,26 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Sahil Dasari" />
-    <meta property="og:title" content="Sahil Dasari" />
+    <meta property="og:title" content="Sahil Dasari | PCBs, robots, and games" />
     <meta
       property="og:description"
-      content="Student and maker. hardware, software, coder."
+      content="Sahil Dasari is a high school maker from Georgia who designs PCBs, builds robots and games, and ships almost all of it on GitHub."
     />
     <meta property="og:url" content="https://sahildasari.dev/" />
     <meta property="og:image" content="https://sahildasari.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sahil Dasari, student and hardware maker" />
+    <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sahil Dasari" />
+    <meta name="twitter:title" content="Sahil Dasari | PCBs, robots, and games" />
     <meta
       name="twitter:description"
-      content="Student and maker. hardware, software, coder."
+      content="Sahil Dasari is a high school maker from Georgia who designs PCBs, builds robots and games, and ships almost all of it on GitHub."
     />
     <meta name="twitter:image" content="https://sahildasari.dev/og.png" />
+    <meta name="author" content="Sahil Dasari" />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -45,7 +69,7 @@
         "sameAs": ["https://github.com/sahilchess"]
       }
     </script>
-    <title>Sahil Dasari</title>
+    <title>Sahil Dasari | PCBs, robots, and games</title>
   </head>
   <body>
     <div id="root"></div>

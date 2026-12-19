@@ -27,6 +27,55 @@
   --line: rgba(28, 23, 18, 0.14);
 }
 
+/* Seasonal palettes: layered on top of dark/light via data-season on <html>. */
+:root[data-season='winter'] {
+  --bg: #0d1f3c;
+  --text: #f2f6ff;
+  --muted: rgba(242, 246, 255, 0.78);
+  --subtle: rgba(242, 246, 255, 0.52);
+  --accent: #e5534b;
+  --accent-bright: #ff8a80;
+  --line: rgba(140, 175, 230, 0.2);
+  --flake: #ffffff;
+  --snow-cap: rgba(255, 255, 255, 0.92);
+  --snow-shadow: rgba(160, 195, 240, 0.35);
+}
+
+:root[data-season='winter'][data-theme='light'] {
+  --bg: #f3f7fc;
+  --text: #13213a;
+  --muted: rgba(19, 33, 58, 0.74);
+  --subtle: rgba(19, 33, 58, 0.5);
+  --accent: #c7362f;
+  --accent-bright: #a12520;
+  --line: rgba(19, 33, 58, 0.14);
+  --flake: #9fbbe0;
+  --snow-cap: #2c5fa8;
+  --snow-shadow: rgba(20, 40, 80, 0.18);
+}
+
+:root[data-season='winter'] .project-row:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(229, 83, 75, 0.08),
+    transparent 70%
+  );
+}
+
+:root[data-season='winter'] body {
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(120, 170, 255, 0.09), transparent 60%),
+    radial-gradient(900px 480px at -10% 110%, rgba(64, 140, 90, 0.08), transparent 60%),
+    var(--bg);
+}
+
+:root[data-season='winter'][data-theme='light'] body {
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(120, 170, 255, 0.16), transparent 60%),
+    radial-gradient(900px 480px at -10% 110%, rgba(64, 140, 90, 0.08), transparent 60%),
+    var(--bg);
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -116,7 +165,7 @@ textarea {
   color: var(--accent);
   display: inline-flex;
   align-items: baseline;
-  gap: 0.45rem;
+  gap: 0;
   font-family: 'Google Sans Code', monospace;
   font-size: clamp(0.9rem, 1.2vw, 1.15rem);
   line-height: 1.1;
@@ -128,18 +177,24 @@ textarea {
 }
 
 .nav-prefix {
-  font-weight: 400;
-  letter-spacing: 0;
-}
-
-.nav-label {
   display: inline-block;
   max-width: 0;
   overflow: hidden;
   white-space: nowrap;
   opacity: 0;
+  font-weight: 400;
+  letter-spacing: 0;
+  transition: max-width 0.24s steps(4, end), opacity 0.14s ease;
+}
+
+.nav-label {
+  display: inline-block;
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.topnav a.active .nav-label {
   font-weight: 700;
-  transition: max-width 0.32s steps(8, end), opacity 0.14s ease;
 }
 
 .topnav a:hover,
@@ -148,11 +203,15 @@ textarea {
   transform: translateY(-1px);
 }
 
-.topnav a:hover .nav-label,
-.topnav a:focus-visible .nav-label,
-.topnav a.active .nav-label {
-  max-width: calc(var(--nav-chars, 8) * 1ch + 0.5ch);
+.topnav a:hover .nav-prefix,
+.topnav a:focus-visible .nav-prefix,
+.topnav a.active .nav-prefix {
+  max-width: 4ch;
   opacity: 1;
+}
+
+.nav-prefix::after {
+  content: '\00a0';
 }
 
 .theme-toggle {
@@ -172,6 +231,69 @@ textarea {
 .theme-toggle:focus-visible {
   opacity: 1;
   color: var(--accent);
+}
+
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: var(--flake, #fff);
+  animation: snow-fall linear infinite;
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -12px, 0);
+  }
+  25% {
+    transform: translate3d(var(--drift, 0px), 25vh, 0);
+  }
+  50% {
+    transform: translate3d(calc(var(--drift, 0px) * -0.6), 55vh, 0);
+  }
+  75% {
+    transform: translate3d(var(--drift, 0px), 85vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 110vh, 0);
+  }
+}
+
+/* Snow settled on the top edge of each title glyph. Decoration only. */
+:root[data-season='winter'] .page-title,
+:root[data-season='winter'] .coming-soon-title,
+:root[data-season='winter'] .blog-article-title {
+  background-image: linear-gradient(
+    to bottom,
+    var(--snow-cap) 0,
+    var(--snow-cap) var(--snow-depth),
+    currentColor var(--snow-depth)
+  );
+  background-size: 100% 1lh;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0.03em 0.03em var(--snow-shadow));
+}
+
+:root[data-season='winter'] .page-title {
+  --snow-depth: 37%;
+}
+
+:root[data-season='winter'] .coming-soon-title {
+  --snow-depth: 40%;
+}
+
+:root[data-season='winter'] .blog-article-title {
+  --snow-depth: 24%;
 }
 
 :root[data-theme='light'] .project-row:hover {
@@ -423,21 +545,52 @@ textarea {
 }
 
 .project-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 999px;
   color: var(--accent);
   font-family: 'Google Sans Code', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.04em;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
-.project-demo:hover {
-  color: var(--accent-bright);
+.project-demo::after {
+  content: '↗';
+  font-size: 0.85em;
+}
+
+.project-demo:hover,
+.project-demo:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.home-row {
+  position: relative;
+}
+
+.home-row.has-demo .link-row {
+  padding-right: 5.5rem;
+}
+
+.row-demo {
+  position: absolute;
+  top: 0.95rem;
+  right: 0;
 }
 
 /* About page prose. */
 .about-body {
   display: grid;
   gap: 2.25rem;
-  margin-top: 0.5rem;
+  margin-top: 2rem;
 }
 
 .about-section {
@@ -696,6 +849,10 @@ textarea {
 
   .link-row {
     animation: none;
+  }
+
+  .snowfall {
+    display: none;
   }
 }
 

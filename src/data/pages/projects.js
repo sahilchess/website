@@ -1,17 +1,25 @@
 // Single source of truth for every project shown on the site.
-// Ordered most to least technical. `featured` items surface on the home page.
+// Ordered roughly by how much went into them. `featured` items surface on the
+// home page, `building` items show up under "building".
+//
+// Every project should either have a live thing to look at (`link`) or a repo
+// that actually documents the build. If a demo goes down, drop the `link` or
+// pull the project.
 export const projectCategories = [
   { label: 'All', key: 'all' },
   { label: 'Hardware', key: 'hardware' },
-  { label: 'Game Dev', key: 'games' },
+  { label: 'Games', key: 'games' },
   { label: 'Web', key: 'web' },
-  { label: 'Experiments', key: 'experiments' },
+  { label: 'Tools', key: 'tools' },
 ]
 
 export const projectsPageData = {
   title: 'projects',
-  description: 'everything i have built, sorted by what it is.',
+  description: 'boards, games, and tools i have actually shipped. most have something you can click on.',
 }
+
+const kicanvas = (path) =>
+  `https://kicanvas.org/?repo=${encodeURIComponent(`https://github.com/sahilchess/${path}`)}`
 
 export const projects = [
   // ---- hardware ----
@@ -19,58 +27,21 @@ export const projects = [
     slug: 'nomad',
     title: 'Nomad',
     category: 'hardware',
-    featured: true,
     building: true,
     description:
-      'a custom dual motor electric scooter with a motor in each wheel and tuned regenerative braking for each motor',
+      'an electric scooter with a hub motor in each wheel, driven independently, with regen braking tuned per motor. still in the planning and parts stage.',
     repoUrl: 'https://github.com/sahilchess/nomad',
   },
   {
     slug: 'keystone',
     title: 'Keystone',
     category: 'hardware',
-    featured: true,
     building: true,
     description:
-      'a custom mechanical keyboard with cherry mx switches, an rp2040, oled screen, and rgb',
+      'a full mechanical keyboard on an rp2040 with cherry mx switches, an oled, and rgb. schematic is done, pcb routing is underway.',
     repoUrl: 'https://github.com/sahilchess/keystone',
-  },
-  {
-    slug: 'the-flying-charizard',
-    title: 'The Flying Charizard',
-    category: 'hardware',
-    description:
-      'a custom stm32-based flight controller PCB with charizard artwork etched into the board layers',
-    repoUrl: 'https://github.com/sahilchess/The-Flying-Charizard',
-  },
-  {
-    slug: 'pokemon-devboard',
-    title: 'Pokemon Devboard',
-    category: 'hardware',
-    description: 'a pokemon-themed rp2040 dev board designed in KiCad',
-    repoUrl: 'https://github.com/sahilchess/Pokemon-Devboard',
-  },
-  {
-    slug: 'polysense',
-    title: 'PolySense',
-    category: 'hardware',
-    description: 'a devboard packed with sensors, currently in design review',
-    repoUrl: 'https://github.com/sahilchess/PolySense',
-  },
-  {
-    slug: 'pokemon-usb-hub',
-    title: 'Pokemon USB Hub',
-    category: 'hardware',
-    description:
-      'a great ball-shaped USB hub PCB with USB-C in and multiple USB-A ports out',
-    repoUrl: 'https://github.com/sahilchess/Pokemon-USB-Hub',
-  },
-  {
-    slug: 'usb-hub-1-0',
-    title: 'USB Hub 1.0',
-    category: 'hardware',
-    description: 'my first USB hub board, rebuilt from scratch because it was so fun',
-    repoUrl: 'https://github.com/sahilchess/USB-HUB-1.0',
+    link: kicanvas('keystone'),
+    linkLabel: 'view pcb',
   },
   {
     slug: 'pokemon-hackpad',
@@ -78,237 +49,219 @@ export const projects = [
     category: 'hardware',
     featured: true,
     description:
-      'a 5-key macropad with a rotary encoder and SK6812 mini RGB LEDs, running KMK firmware',
+      '5-key macropad with a rotary encoder and an oled. pcb in kicad, case in onshape, qmk firmware. built and working.',
     repoUrl: 'https://github.com/sahilchess/Pokemon-Hackpad',
+    link: 'https://sahilchess.github.io/Pokemon-Hackpad/',
+    linkLabel: 'see it',
+  },
+  {
+    slug: 'the-flying-charizard',
+    title: 'The Flying Charizard',
+    category: 'hardware',
+    featured: true,
+    description:
+      'flight controller on an stm32f722 with a bmp390 barometer, imu, sd card, and lipo charging. charizard art etched into the copper.',
+    repoUrl: 'https://github.com/sahilchess/The-Flying-Charizard',
+    link: kicanvas('The-Flying-Charizard/tree/main/hardware'),
+    linkLabel: 'view pcb',
+  },
+  {
+    slug: 'pokemon-devboard',
+    title: 'Pokemon Devboard',
+    category: 'hardware',
+    description:
+      'the arduino shape, but with an rp2040 inside. 16mb flash, usb-c, swd header, every gpio broken out.',
+    repoUrl: 'https://github.com/sahilchess/Pokemon-Devboard',
+    link: kicanvas('Pokemon-Devboard/tree/main/PCB_DESIGN'),
+    linkLabel: 'view pcb',
+  },
+  {
+    slug: 'santa-card',
+    title: 'Santa Card',
+    category: 'hardware',
+    description:
+      'a christmas tree shaped hacker card for hack club advent. the candy cane fill comes out gold with an enig finish.',
+    repoUrl: 'https://github.com/sahilchess/SantaCard',
+    link: kicanvas('SantaCard'),
+    linkLabel: 'view pcb',
+  },
+  {
+    slug: 'dino-game',
+    title: 'Dino Game',
+    category: 'hardware',
+    description:
+      'the chrome dino game on an esp32, a 16x2 lcd, and one button. wired on a breadboard.',
+    repoUrl: 'https://github.com/sahilchess/dino_game',
+    link: 'https://cdn.hackclub.com/01a156c1-c090-7db8-8c1f-4b98d3bdbec0/dino%20game%20demo.mov',
+    linkLabel: 'video',
+  },
+  {
+    slug: 'pokemon-usb-hub',
+    title: 'Pokemon USB Hub',
+    category: 'hardware',
+    description:
+      'a great ball shaped usb hub. usb-c in, usb-a out, gerbers and pick-and-place ready to order.',
+    repoUrl: 'https://github.com/sahilchess/Pokemon-USB-Hub',
   },
   {
     slug: 'retro-gas-pump',
     title: 'Retro Gas Pump',
     category: 'hardware',
-    description:
-      'a retro gas pump themed PCB. gerbers, BOM, and schematic all in the repo',
+    description: 'a little pcb shaped like an old gas pump. gerbers, bom, and schematic included.',
     repoUrl: 'https://github.com/sahilchess/retro-gas-pump',
   },
   {
     slug: 'engineering-cad',
-    title: 'Engineering CAD Practice',
+    title: 'Science Olympiad CAD',
     category: 'hardware',
-    description: 'caster wheel and sign post cad models with onshape and thingiverse links',
+    description:
+      'caster wheel and sign post assemblies modeled in onshape while practicing for the engineering cad event.',
     repoUrl: 'https://github.com/sahilchess/Test-1-2-Engineering-Cad',
+    link: 'https://cad.onshape.com/documents/15546124fb0415551d507463/w/7b8547bb61835b9a8b5694c2/e/f76a422f916789b7afd08901',
+    linkLabel: 'onshape',
   },
 
-  // ---- game dev ----
+  // ---- games ----
   {
     slug: 'godotchess',
     title: 'Godot Chess',
     category: 'games',
-    description: 'a chess game built with Godot',
-    repoUrl: 'https://github.com/sahilchess/GodotChess',
-  },
-  {
-    slug: 'hackcraft',
-    title: 'Hackcraft',
-    category: 'games',
-    description: 'a minecraft-style voxel game written in Java',
-    repoUrl: 'https://github.com/sahilchess/hackcraft',
-  },
-  {
-    slug: 'dino-game',
-    title: 'Dino Game',
-    category: 'games',
-    description: 'a chrome-dino-style endless runner in C++',
-    repoUrl: 'https://github.com/sahilchess/dino_game',
-  },
-  {
-    slug: 'whack-a-stelle',
-    title: 'Whack-A-Stelle',
-    category: 'games',
+    featured: true,
     description:
-      'a whack-a-mole game where you whack THE STELLE instead, made for onekey',
-    repoUrl: 'https://github.com/sahilchess/WhackAStelle',
-  },
-  {
-    slug: 'flappybird',
-    title: 'Flappy Bird',
-    category: 'games',
-    description: 'a flappy bird clone built in Godot',
-    repoUrl: 'https://github.com/sahilchess/FlappyBird',
-  },
-  {
-    slug: 'santas-sleigh-ride',
-    title: 'Santa’s Sleigh Ride',
-    category: 'games',
-    description: 'a festive Godot game',
-    repoUrl: 'https://github.com/sahilchess/santas-sleigh-ride',
+      'chess with every rule in: castling, en passant, promotion, threefold repetition, the fifty move rule. godot 4.',
+    repoUrl: 'https://github.com/sahilchess/GodotChess',
+    link: 'https://sahilchess.itch.io/godot-chess',
+    linkLabel: 'play',
   },
   {
     slug: 'fruity-frenzy',
     title: 'Fruity Frenzy',
     category: 'games',
     description:
-      'my first game dev project: a platformer where you bounce through orchard zones collecting fruit while slimes patrol the platforms',
+      'my first real game. a platformer through fruit levels with slimes patrolling and power-ups to grab.',
     repoUrl: 'https://github.com/sahilchess/Fruity-Frenzy',
+    link: 'https://sahilchess.itch.io/fruity-frenzy',
+    linkLabel: 'play',
+  },
+  {
+    slug: 'santas-sleigh-ride',
+    title: 'Santa’s Sleigh Ride',
+    category: 'games',
+    description:
+      'flappy bird, but you are santa. mostly an excuse to learn tweens and canvas layers in godot.',
+    repoUrl: 'https://github.com/sahilchess/santas-sleigh-ride',
+    link: 'https://sahilchess.itch.io/santas-sleigh-ride',
+    linkLabel: 'play',
+  },
+  {
+    slug: 'whack-a-stelle',
+    title: 'Whack-A-Stelle',
+    category: 'games',
+    description: 'whack-a-mole, except it is stelle popping up. one key to play, made for onekey.',
+    repoUrl: 'https://github.com/sahilchess/WhackAStelle',
+    link: 'https://sahilchess.itch.io/whack-a-stelle',
+    linkLabel: 'play',
+  },
+  {
+    slug: 'new-misc-items',
+    title: 'New Misc Items',
+    category: 'games',
+    description:
+      'a fabric mod for minecraft 1.21 that adds computers, phones, and a frankly unreasonable amount of curry. made for hackcraft.',
+    repoUrl: 'https://github.com/sahilchess/hackcraft',
+    link: 'https://modrinth.com/mod/new-misc-items',
+    linkLabel: 'modrinth',
   },
 
   // ---- web ----
   {
-    slug: 'mettle',
-    title: 'Mettle',
-    category: 'web',
-    featured: true,
-    description: 'an ai-powered time tracking tool, written in TypeScript',
-    repoUrl: 'https://github.com/sahilchess/mettle',
-  },
-  {
-    slug: 'story-generator',
-    title: 'Story Generator',
-    category: 'web',
-    featured: true,
-    description:
-      'a choose-your-own-adventure engine where every story is generated live and your choices change what happens next',
-    repoUrl: 'https://github.com/sahilchess/story-generator',
-    link: 'https://story-generator.sahild.hackclub.app',
-    linkLabel: 'play',
-  },
-  {
-    slug: 'gerber-online',
-    title: 'Gerber Online',
-    category: 'web',
-    description:
-      'upload gerber files, get a public link, and view the board in the browser, no installs needed',
-    repoUrl: 'https://github.com/sahilchess/gerber-online',
-  },
-  {
     slug: 'pokemon-web-os',
-    title: 'Pokemon Web OS',
+    title: 'pokéOS',
     category: 'web',
     featured: true,
     description:
-      'a pokémon-themed web desktop OS built with vanilla html, css, and js, made for stardance',
+      'a pokémon desktop in the browser with draggable windows, a live clock, and a team tracker app. plain html, css, and js.',
     repoUrl: 'https://github.com/sahilchess/Pokemon-Web-OS',
-  },
-  {
-    slug: 'road-to-1100',
-    title: 'Road to 1100',
-    category: 'web',
-    description:
-      'a living journal of my quest to hit 1100 on chess.com: every game logged and reflected on',
-    repoUrl: 'https://github.com/sahilchess/road-to-1100',
-  },
-  {
-    slug: 'boba-bash',
-    title: 'Boba Bash',
-    category: 'web',
-    description:
-      'brand site for an in-person teen boba meetup platform, hack club × boba drops',
-    repoUrl: 'https://github.com/sahilchess/boba-bash-brand',
-  },
-  {
-    slug: 'website',
-    title: 'This Website',
-    category: 'web',
-    description:
-      'the site you are looking at right now: react, vite, client-side routing, and entirely too many revisions',
-    repoUrl: 'https://github.com/sahilchess/website',
-  },
-
-  // ---- experiments ----
-  {
-    slug: 'pokemon-bot',
-    title: 'Pokemon Bot',
-    category: 'experiments',
-    description: 'my first slack bot, designed around pokemon',
-    repoUrl: 'https://github.com/sahilchess/pokemon-bot',
-  },
-  {
-    slug: 'broadcaster',
-    title: 'Broadcaster',
-    category: 'experiments',
-    description: 'posts community announcements after head review',
-    repoUrl: 'https://github.com/sahilchess/broadcaster',
-  },
-  {
-    slug: 'everyday-app-os',
-    title: 'Everyday App OS',
-    category: 'experiments',
-    description:
-      'a collection of small everyday utilities: dice roller, roman numeral converter, stock checker',
-    repoUrl: 'https://github.com/sahilchess/Everyday-App-OS',
-  },
-  {
-    slug: 'usaco-prep-tracker',
-    title: 'USACO Prep Tracker',
-    category: 'experiments',
-    description:
-      'a lightweight cli tracker for logging usaco and codeforces practice problems and reviewing progress',
-    repoUrl: 'https://github.com/sahilchess/USACO-Preparation-Tracker',
-  },
-  {
-    slug: 'arcade',
-    title: 'Arcade',
-    category: 'experiments',
-    description: 'all my code from the hack club summer program "arcade"',
-    repoUrl: 'https://github.com/sahilchess/arcade',
+    link: 'https://sahilchess.github.io/Pokemon-Web-OS/',
+    linkLabel: 'open',
   },
   {
     slug: 'hacklet',
     title: 'Hacklet',
-    category: 'experiments',
+    category: 'web',
     description:
-      'a seasonal page-chaos bookmarklet for hack club. run it and the whole page changes seasons',
+      'a bookmarklet that turns any page into a season. every word becomes emoji and every image gets swapped.',
     repoUrl: 'https://github.com/sahilchess/hacklet',
     link: 'https://hacklet.hackclub.com/',
     linkLabel: 'try',
   },
   {
-    slug: 'brainbytes',
-    title: 'Brainbytes',
-    category: 'experiments',
-    description:
-      'a browser prototype exploring the space between an inferred intent and spoken words: signal in, speech out. built for the new york academy of sciences',
-    repoUrl: 'https://github.com/sahilchess/brainbytes',
+    slug: 'boba-bash',
+    title: 'Boba Bash Brand Guide',
+    category: 'web',
+    description: 'the brand guide for boba bash, a hack club × boba drops meetup for teens.',
+    repoUrl: 'https://github.com/sahilchess/boba-bash-brand',
+    link: 'https://boba-bash-brand.vercel.app',
+    linkLabel: 'open',
   },
   {
     slug: 'cps-test',
     title: 'CPS Test',
-    category: 'experiments',
-    description: 'a clicks-per-second tester in the browser',
+    category: 'web',
+    description: 'see how fast you can click. tracks your stats over time.',
     repoUrl: 'https://github.com/sahilchess/cps-test',
+    link: 'https://cps-test-rust.vercel.app/',
+    linkLabel: 'try',
   },
   {
     slug: 'reaction-test',
     title: 'Reaction Test',
-    category: 'experiments',
-    description: 'a reaction time tester in the browser',
+    category: 'web',
+    description: 'wait for green, click, get your time in ms. click early and it counts against you.',
     repoUrl: 'https://github.com/sahilchess/reaction-test',
+    link: 'https://sahilchess.github.io/reaction-test/',
+    linkLabel: 'try',
+  },
+
+  // ---- tools ----
+  {
+    slug: 'mettle',
+    title: 'Mettle',
+    category: 'tools',
+    description:
+      'a time tracker for building with ai. it only counts the minutes you were stuck and working through it, not the easy stretches.',
+    repoUrl: 'https://github.com/sahilchess/mettle',
   },
   {
-    slug: 'python-calculator',
-    title: 'Python Calculator',
-    category: 'experiments',
-    description: 'a command-line calculator, my first python project',
-    repoUrl: 'https://github.com/sahilchess/python-calculator',
+    slug: 'gerber-online',
+    title: 'Gerber Online',
+    category: 'tools',
+    description: 'drop in gerber files, get a link anyone can open to see the board. no kicad needed.',
+    repoUrl: 'https://github.com/sahilchess/gerber-online',
   },
   {
-    slug: 'java-calculator-app',
-    title: 'Java Calculator App',
-    category: 'experiments',
-    description: 'a command-line calculator built in Java for practicing fundamentals',
-    repoUrl: 'https://github.com/sahilchess/Java-Calculator-App',
+    slug: 'pokemon-bot',
+    title: 'Pokemon Bot',
+    category: 'tools',
+    description:
+      'a slack bot with pokémon and berry facts. installed in the hack club slack, try /pb-help.',
+    repoUrl: 'https://github.com/sahilchess/pokemon-bot',
   },
   {
-    slug: 'ts-calculator',
-    title: 'TS Calculator',
-    category: 'experiments',
-    description: 'a calculator written in TypeScript',
-    repoUrl: 'https://github.com/sahilchess/TS-Calculator',
+    slug: 'brainbytes',
+    title: 'Brainbytes',
+    category: 'tools',
+    description:
+      'a prototype for the step between what someone means and what gets said out loud. made for the new york academy of sciences.',
+    repoUrl: 'https://github.com/sahilchess/brainbytes',
   },
   {
-    slug: 'codedex-checkpoint',
-    title: 'Codedex Checkpoint',
-    category: 'experiments',
-    description: 'an area calculator cli app, a checkpoint project from codedex',
-    repoUrl: 'https://github.com/sahilchess/Codedex-checkpoint-project',
+    slug: 'usaco-prep-tracker',
+    title: 'USACO Prep Tracker',
+    category: 'tools',
+    description:
+      'logs every usaco and codeforces problem i solve, then tells me which topics i keep needing help on.',
+    repoUrl: 'https://github.com/sahilchess/USACO-Preparation-Tracker',
   },
 ]
 

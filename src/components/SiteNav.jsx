@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react'
 import { navItems } from '../data/pages/navigation'
 
+// Browser UI colors per theme, with seasonal variants (must match index.html).
+const themeColors = {
+  dark: '#070402',
+  light: '#faf7f2',
+  'winter-dark': '#0d1f3c',
+  'winter-light': '#f3f7fc',
+}
+
 // Sidebar links only show the pages meant for primary navigation.
 export default function SiteNav({ currentPage }) {
   const [theme, setTheme] = useState(
@@ -8,15 +16,23 @@ export default function SiteNav({ currentPage }) {
   )
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    try {
-      localStorage.setItem('theme', theme)
-    } catch {}
+    const root = document.documentElement
+    root.dataset.theme = theme
+    const key = root.dataset.season ? `${root.dataset.season}-${theme}` : theme
     const meta = document.querySelector('meta[name="theme-color"]')
     if (meta) {
-      meta.setAttribute('content', theme === 'light' ? '#faf7f2' : '#070402')
+      meta.setAttribute('content', themeColors[key] ?? themeColors[theme])
     }
   }, [theme])
+
+  function toggleTheme() {
+    const next = theme === 'light' ? 'dark' : 'light'
+    setTheme(next)
+    // Only persist an explicit choice so the OS preference still applies otherwise.
+    try {
+      localStorage.setItem('theme', next)
+    } catch {}
+  }
 
   function handleNavigate(event, href) {
     event.preventDefault()
@@ -46,7 +62,7 @@ export default function SiteNav({ currentPage }) {
       <button
         type="button"
         className="theme-toggle"
-        onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+        onClick={toggleTheme}
         aria-label="Toggle color theme"
       >
         theme:{theme === 'light' ? ' light' : ' dark'}

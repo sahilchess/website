@@ -150,16 +150,19 @@ export default function ProjectsPage() {
                 </a>
                 <span className="project-side">
                   <span className="project-tag">
-                    {categoryLabels[project.category] ?? project.category}
+                    {project.building
+                      ? 'in progress'
+                      : categoryLabels[project.category] ?? project.category}
                   </span>
                   {project.link ? (
                     <a
+                      aria-label={`${project.linkLabel ?? 'try'}: ${project.title}`}
                       className="project-demo"
                       href={project.link}
                       rel="noreferrer"
                       target="_blank"
                     >
-                      {project.linkLabel ?? 'try'} ↗
+                      {project.linkLabel ?? 'try'}
                     </a>
                   ) : null}
                 </span>

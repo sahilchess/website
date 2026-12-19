@@ -4,7 +4,7 @@ import { getBuildingProjects, getFeaturedProjects } from '../data/pages/projects
 
 function ProjectRow({ project, index }) {
   return (
-    <li>
+    <li className={project.link ? 'home-row has-demo' : 'home-row'}>
       <a
         className="link-row"
         href={project.repoUrl}
@@ -20,6 +20,17 @@ function ProjectRow({ project, index }) {
           <span className="link-desc">{project.description}</span>
         </span>
       </a>
+      {project.link ? (
+        <a
+          aria-label={`${project.linkLabel ?? 'try'}: ${project.title}`}
+          className="project-demo row-demo"
+          href={project.link}
+          rel="noreferrer"
+          target="_blank"
+        >
+          {project.linkLabel ?? 'try'}
+        </a>
+      ) : null}
     </li>
   )
 }

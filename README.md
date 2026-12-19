@@ -24,6 +24,8 @@ src/
 	index.css                 Shared styles
 ```
 
+`npm run build` also runs `scripts/prerender.js`, which writes a static HTML file per route (`projects.html`, `about.html`, ...) with its own title, description, canonical URL, JSON-LD, and a plain-HTML copy of the page, so search engines and AI agents see real content without running JavaScript. It also generates `sitemap.xml`, `llms.txt`, and `llms-full.txt` from `src/data/`. Per-route titles and descriptions live in `src/data/pages/metadata.js`.
+
 The site uses client-side path routes such as `/home`, `/projects`, `/blog`, and `/blog/<slug>`. `src/App.jsx` maps those paths to page components. Keep content in `src/data/` and presentation/layout in `src/pages/` or `src/components/`.
 
 ## Page Data

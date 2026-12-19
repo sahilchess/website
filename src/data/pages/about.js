@@ -13,75 +13,71 @@ const aboutLanguageBadges = [
 export const aboutPageData = {
   title: 'about',
   eyebrow: 'about',
-  description: 'A short writing-style page for background, interests, and long-term goals.',
+  description: 'the longer version.',
   sections: [
     {
-      title: 'Background',
+      title: 'hi',
       blocks: [
         {
           type: 'paragraph',
-          text: 'I am a student from Georgia with a strong interest in robotics, programming, and technical problem solving.',
-        },
-        {
-          type: 'paragraph',
-          text: 'My VEX IQ team has been very successful, and in my second year we qualified for the VEX IQ Robotics World Championship. That experience helped me grow by working with technical teams from around the world and earning the Innovative Award at the championship. I plan to compete in FRC to deepen my skills in design, programming, and engineering collaboration. I also compete in FBLA Speaking Events and the Optimist Oratorical, where I have earned Top 3 awards at the state and national level.',
-        },
-        {
-          type: 'paragraph',
-          text: 'I am part of Hack Club, where I have built many projects that strengthen my interest in using technology to create meaningful solutions.',
+          text: "i'm sahil, a high schooler in georgia. i design circuit boards, build robots, make small games, and every so often get up on a stage and talk. almost everything i make ends up on github.",
         },
       ],
     },
     {
-      title: 'Education and Interests',
+      title: 'robotics',
       blocks: [
         {
           type: 'paragraph',
-          text: 'I am a high school student with a strong interest in engineering, programming, and technical communication.',
+          text: 'vex iq is how i got into engineering. in my second season my team qualified for the world championship, and we came home with the innovate award. getting to work next to teams from all over the world changed how i think about building things.',
         },
-        { type: 'subheading', text: 'Hobbies' },
         {
           type: 'paragraph',
-          text: 'Chess, percussion, reading, writing, sketching, photography, visual design, and academic olympiads.',
+          text: 'next is frc. bigger robots, bigger teams, harder problems.',
         },
-        { type: 'subheading', text: 'Programming Languages Known' },
+      ],
+    },
+    {
+      title: 'hack club',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: 'most of my projects started as hack club programs: hackpad, onekey, arcade, advent, hackcraft. it is where i learned to route a pcb, ship a game, and actually finish things instead of leaving them at 80%.',
+        },
+      ],
+    },
+    {
+      title: 'speaking',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: "i compete in fbla speaking events and the optimist oratorical contest, and i've placed top 3 at both the state and national level.",
+        },
+      ],
+    },
+    {
+      title: 'everything else',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: "chess (the username is not an accident), percussion, reading, writing, sketching, and photography. i also do olympiads like science olympiad and usaco, because i like problems that don't care how clever you think you are.",
+        },
+        { type: 'subheading', text: 'what i write in' },
         { type: 'badges', items: aboutLanguageBadges },
-        { type: 'subheading', text: 'Long-Term Goals' },
-        {
-          type: 'list',
-          items: [
-            'Build a startup that solves a real technical problem',
-            'Attend an Ivy League university',
-            'Keep improving through robotics, coding, and olympiads',
-          ],
-          className: 'feature-list',
-        },
       ],
     },
     {
-      title: 'Goals',
+      title: "what's next",
       blocks: [
-        {
-          type: 'paragraph',
-          text: 'I want to keep growing as a technical leader by competing in FRC, strengthening my programming and engineering skills, building startup ideas, and learning from ambitious people who work on hard problems.',
-        },
         {
           type: 'list',
           items: [
-            'Build a startup around a real technical problem',
-            'Earn admission to an Ivy League university',
-            'Keep developing advanced robotics and software skills',
+            'finish nomad and ride it',
+            'start frc',
+            'build a company around a real technical problem',
+            'get into an ivy',
           ],
           className: 'feature-list',
-        },
-      ],
-    },
-    {
-      title: 'Olympiad Mindset',
-      blocks: [
-        {
-          type: 'paragraph',
-          text: 'I like olympiads because they reward deep thinking, precision, and consistent effort. They match the same kind of focus I enjoy in robotics, coding, and speaking events.',
         },
       ],
     },
