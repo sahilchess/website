@@ -14,30 +14,30 @@ export const site = {
 export const routes = {
   home: {
     path: '/',
-    title: 'Sahil Dasari | PCBs, robots, and games',
+    title: 'Sahil Dasari | Home',
     description:
       'Sahil Dasari is a high school maker from Georgia who designs PCBs, builds robots and games, and ships almost all of it on GitHub.',
   },
   projects: {
     path: '/projects',
-    title: 'Projects | Sahil Dasari',
+    title: 'Sahil Dasari | Projects',
     description:
       'Custom PCBs, a mechanical keyboard, an STM32 flight controller, Godot games, and web tools by Sahil Dasari. Most come with a live demo or PCB viewer.',
   },
   about: {
     path: '/about',
-    title: 'About | Sahil Dasari',
+    title: 'Sahil Dasari | About',
     description:
       'Sahil Dasari: VEX IQ World Championship qualifier and Innovate Award winner, Hack Club builder, and FBLA and Optimist Oratorical speaker from Georgia.',
   },
   'find-me': {
     path: '/find-me',
-    title: 'Find Me | Sahil Dasari',
+    title: 'Sahil Dasari | Find Me',
     description: 'Reach Sahil Dasari on Hack Club Slack, GitHub, itch.io, or by email.',
   },
   blog: {
     path: '/blog',
-    title: 'Blog | Sahil Dasari',
+    title: 'Sahil Dasari | Blog',
     description: 'Notes from Sahil Dasari on hardware, code, and building things.',
     // Nothing to index until posts exist.
     noindex: blogEntries.length === 0,
@@ -49,7 +49,7 @@ export function getPostMeta(slug) {
   if (!post) return null
   return {
     path: `/blog/${post.slug}`,
-    title: `${post.title} | Sahil Dasari`,
+    title: `Sahil Dasari | ${post.title}`,
     description: post.excerpt,
     post,
   }
@@ -57,7 +57,7 @@ export function getPostMeta(slug) {
 
 export const notFoundMeta = {
   path: null,
-  title: 'Not found | Sahil Dasari',
+  title: 'Sahil Dasari | Not Found',
   description: 'This page does not exist.',
   noindex: true,
 }

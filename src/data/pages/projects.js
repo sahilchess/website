@@ -24,6 +24,23 @@ const kicanvas = (path) =>
 export const projects = [
   // ---- hardware ----
   {
+    slug: 'teeter',
+    title: 'Teeter',
+    category: 'hardware',
+    building: true,
+    description:
+      'a palm-sized two wheeled robot that balances itself on my own rp2040 board, reading tilt from an imu and correcting with a tuned pid loop.',
+    repoUrl: 'https://github.com/sahilchess/teeter',
+  },
+  {
+    slug: 'polysense',
+    title: 'PolySense',
+    category: 'hardware',
+    building: true,
+    description: 'a devboard with sensors built right onto the board.',
+    repoUrl: 'https://github.com/sahilchess/PolySense',
+  },
+  {
     slug: 'nomad',
     title: 'Nomad',
     category: 'hardware',
@@ -84,6 +101,14 @@ export const projects = [
     repoUrl: 'https://github.com/sahilchess/SantaCard',
     link: kicanvas('SantaCard'),
     linkLabel: 'view pcb',
+  },
+  {
+    slug: 'poke-ornament',
+    title: 'Poké Ornament',
+    category: 'hardware',
+    description:
+      'a poké ball christmas ornament with 8 leds chasing around it, driven by a 555 timer and a 4017 counter. no microcontroller.',
+    repoUrl: 'https://github.com/sahilchess/poke-ornament',
   },
   {
     slug: 'dino-game',
@@ -175,6 +200,24 @@ export const projects = [
 
   // ---- web ----
   {
+    slug: 'receipts',
+    title: 'Receipts',
+    category: 'web',
+    description:
+      'your group chat\'s year, itemized. drop in a whatsapp, instagram, groupme, or telegram export and see who yapped the most. runs entirely in your browser.',
+    repoUrl: 'https://github.com/sahilchess/receipts',
+    link: 'https://receipts-rust-three.vercel.app',
+    linkLabel: 'try',
+  },
+  {
+    slug: 'capitol-watch',
+    title: 'Capitol Watch',
+    category: 'web',
+    description:
+      'pick topics you care about and see which bills in congress touch them, in plain english. built in 24 hours for blind spot 2026.',
+    repoUrl: 'https://github.com/sahilchess/legislative-watchdog',
+  },
+  {
     slug: 'pokemon-web-os',
     title: 'pokéOS',
     category: 'web',
@@ -225,6 +268,16 @@ export const projects = [
 
   // ---- tools ----
   {
+    slug: 'locker',
+    title: 'Locker',
+    category: 'tools',
+    description:
+      'an agent-first ai ide. open a folder, chat with an ai that edits your code, and switch biomes (frc, godot, general) to give it the right tools. in beta.',
+    repoUrl: 'https://github.com/sahilchess/locker',
+    link: 'https://github.com/sahilchess/locker/releases',
+    linkLabel: 'download',
+  },
+  {
     slug: 'mettle',
     title: 'Mettle',
     category: 'tools',
@@ -246,6 +299,14 @@ export const projects = [
     description:
       'a slack bot with pokémon and berry facts. installed in the hack club slack, try /pb-help.',
     repoUrl: 'https://github.com/sahilchess/pokemon-bot',
+  },
+  {
+    slug: 'sssantas-snake-slack-bot',
+    title: 'Sssanta’s Snake',
+    category: 'tools',
+    description:
+      'a christmas slack bot that hisses at you, counts down to christmas, and announces who slithers in and out of its channel.',
+    repoUrl: 'https://github.com/sahilchess/sssantas-snake-slack-bot',
   },
   {
     slug: 'brainbytes',

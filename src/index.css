@@ -114,7 +114,7 @@ textarea {
 
 @media (min-width: 721px) {
   .app-shell {
-    padding-left: 9rem;
+    padding-right: 9rem;
   }
 }
 
@@ -152,11 +152,11 @@ textarea {
 .topnav {
   position: fixed;
   top: 50%;
-  left: 1.5rem;
+  right: 1.5rem;
   transform: translateY(-50%);
   z-index: 20;
   display: grid;
-  justify-items: start;
+  justify-items: end;
   gap: 0.28rem;
   margin: 0;
 }
@@ -880,17 +880,30 @@ textarea {
     position: static;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem 0.75rem;
-    justify-content: flex-start;
+    align-items: baseline;
+    gap: 0.5rem 0.6rem;
+    justify-content: space-between;
     width: 100%;
     margin-bottom: 1rem;
     transform: none;
   }
 
   .topnav a {
-    font-size: 1rem;
+    font-size: clamp(0.8rem, 4vw, 0.95rem);
+    white-space: nowrap;
     transform: none;
     animation: none;
+  }
+
+  /* The hover "ssh" prefix has no room on a phone and makes the row jump. */
+  .topnav .nav-prefix {
+    display: none;
+  }
+
+  .topnav .theme-toggle {
+    flex-basis: 100%;
+    font-size: 0.85rem;
+    text-align: right;
   }
 
   .home-columns {
