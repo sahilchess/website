@@ -82,6 +82,9 @@ export default function App() {
       <div className="site-frame">
         <Page />
       </div>
+      <footer className="site-footer">
+        <p lang="la">aut viam inveniam aut faciam</p>
+      </footer>
     </main>
   )
 }

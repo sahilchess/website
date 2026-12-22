@@ -109,7 +109,7 @@ textarea {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  padding: 1.35rem 1.35rem 3.5rem;
+  padding: 1.35rem 1.35rem 0;
 }
 
 @media (min-width: 721px) {
@@ -129,7 +129,7 @@ textarea {
 
 .home-page-shell {
   display: grid;
-  min-height: calc(100vh - 9rem);
+  min-height: calc(100vh - 14rem);
   align-content: center;
 }
 
@@ -146,6 +146,33 @@ textarea {
 
 .home-column .link-row {
   padding-left: 0;
+}
+
+/* Motto stays pinned to the bottom of the screen while the page scrolls behind it. */
+.site-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.8rem 0 calc(0.8rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.site-footer p {
+  margin: 0;
+  color: var(--subtle);
+  font-family: 'Google Sans Code', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  transition: color 0.2s ease;
+}
+
+.site-footer:hover p {
+  color: var(--accent);
 }
 
 /* Fixed brand mark and sidebar navigation. */
@@ -859,7 +886,7 @@ textarea {
 /* Tablet layout adjustments. */
 @media (max-width: 720px) {
   .app-shell {
-    padding: 1rem 0.8rem 4rem;
+    padding: 1rem 0.8rem 0;
   }
 
   .site-frame {
