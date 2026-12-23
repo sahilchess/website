@@ -1,133 +1,86 @@
-export function renderMarkdownToHtml(markdown) {
-  const lines = markdown.split('\n')
-  const htmlParts = []
-  const headingIds = new Map()
-  let paragraph = []
-  let listItems = []
-  let blockquote = []
+// A small Markdown renderer for blog posts: ## and ### headings, paragraphs,
+// - lists, and > quotes. Posts are written by hand, so text is not escaped.
 
-  function getHeadingId(text) {
-    const baseId = text
+// Gives each heading a unique id, numbering repeats (intro, intro-2, ...).
+function createHeadingIds() {
+  const seen = new Map()
+
+  return (text) => {
+    const base = text
       .toLowerCase()
       .trim()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '')
-    const occurrence = headingIds.get(baseId) ?? 0
-    headingIds.set(baseId, occurrence + 1)
-    return occurrence === 0 ? baseId : `${baseId}-${occurrence + 1}`
+    const count = (seen.get(base) ?? 0) + 1
+    seen.set(base, count)
+    return count === 1 ? base : `${base}-${count}`
   }
-
-  function flushParagraph() {
-    if (paragraph.length > 0) {
-      htmlParts.push(`<p>${paragraph.join(' ')}</p>`)
-      paragraph = []
-    }
-  }
-
-  function flushList() {
-    if (listItems.length > 0) {
-      htmlParts.push(`<ul>${listItems.map((item) => `<li>${item}</li>`).join('')}</ul>`)
-      listItems = []
-    }
-  }
-
-  function flushQuote() {
-    if (blockquote.length > 0) {
-      htmlParts.push(`<blockquote>${blockquote.join(' ')}</blockquote>`)
-      blockquote = []
-    }
-  }
-
-  lines.forEach((line) => {
-    const trimmed = line.trim()
-
-    if (!trimmed) {
-      flushParagraph()
-      flushList()
-      flushQuote()
-      return
-    }
-
-    if (trimmed.startsWith('# ')) {
-      flushParagraph()
-      flushList()
-      flushQuote()
-      return
-    }
-
-    if (trimmed.startsWith('## ')) {
-      flushParagraph()
-      flushList()
-      flushQuote()
-      const text = trimmed.replace(/^##\s*/, '')
-      htmlParts.push(`<h2 id="${getHeadingId(text)}">${text}</h2>`)
-      return
-    }
-
-    if (trimmed.startsWith('### ')) {
-      flushParagraph()
-      flushList()
-      flushQuote()
-      const text = trimmed.replace(/^###\s*/, '')
-      htmlParts.push(`<h3 id="${getHeadingId(text)}">${text}</h3>`)
-      return
-    }
-
-    if (trimmed.startsWith('- ')) {
-      flushParagraph()
-      flushQuote()
-      listItems.push(trimmed.replace(/^-\s*/, ''))
-      return
-    }
-
-    if (trimmed.startsWith('> ')) {
-      flushParagraph()
-      flushList()
-      blockquote.push(trimmed.replace(/^>\s*/, ''))
-      return
-    }
-
-    paragraph.push(trimmed)
-  })
-
-  flushParagraph()
-  flushList()
-  flushQuote()
-
-  return htmlParts.join('')
 }
 
+export function renderMarkdownToHtml(markdown) {
+  const html = []
+  const headingId = createHeadingIds()
+  let block = null // the paragraph, list, or quote currently being collected
+
+  function flush() {
+    if (!block) return
+    const { tag, lines } = block
+    html.push(
+      tag === 'ul'
+        ? `<ul>${lines.map((line) => `<li>${line}</li>`).join('')}</ul>`
+        : `<${tag}>${lines.join(' ')}</${tag}>`,
+    )
+    block = null
+  }
+
+  function collect(tag, text) {
+    if (block?.tag !== tag) {
+      flush()
+      block = { tag, lines: [] }
+    }
+    block.lines.push(text)
+  }
+
+  for (const line of markdown.split('\n')) {
+    const trimmed = line.trim()
+    const heading = trimmed.match(/^(#{1,3})\s+(.*)$/)
+
+    if (!trimmed) {
+      flush()
+    } else if (heading) {
+      flush()
+      // The page renders the post title itself, so the single # line is dropped.
+      const [, { length: level }, text] = heading
+      if (level > 1) html.push(`<h${level} id="${headingId(text)}">${text}</h${level}>`)
+    } else if (trimmed.startsWith('- ')) {
+      collect('ul', trimmed.slice(2).trim())
+    } else if (trimmed.startsWith('> ')) {
+      collect('blockquote', trimmed.slice(2).trim())
+    } else {
+      collect('p', trimmed)
+    }
+  }
+
+  flush()
+  return html.join('')
+}
+
+// The ## sections of a post, each with its ### subsections, for the contents sidebar.
 export function getMarkdownOutline(markdown) {
   const outline = []
-  const headingIds = new Map()
+  const headingId = createHeadingIds()
 
-  markdown.split('\n').forEach((line) => {
-    const trimmed = line.trim()
-    const level = trimmed.startsWith('## ') ? 2 : trimmed.startsWith('### ') ? 3 : 0
+  for (const line of markdown.split('\n')) {
+    const match = line.trim().match(/^(#{2,3})\s+(.*)$/)
+    if (!match) continue
 
-    if (!level) {
-      return
-    }
-
-    const text = trimmed.replace(/^#{2,3}\s*/, '')
-    const baseId = text
-      .toLowerCase()
-      .trim()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '')
-    const occurrence = headingIds.get(baseId) ?? 0
-    headingIds.set(baseId, occurrence + 1)
-    const heading = {
-      id: occurrence === 0 ? baseId : `${baseId}-${occurrence + 1}`,
-      text,
-    }
-
-    if (level === 2) {
+    const heading = { id: headingId(match[2]), text: match[2] }
+    if (match[1].length === 2) {
       outline.push({ ...heading, children: [] })
-    } else if (outline.length > 0) {
-      outline[outline.length - 1].children.push(heading)
+    } else {
+      outline.at(-1)?.children.push(heading)
     }
-  })
+  }
 
   return outline
 }

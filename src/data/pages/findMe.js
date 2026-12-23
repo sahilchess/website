@@ -1,6 +1,5 @@
 export const findMePageData = {
   title: 'find me',
-  eyebrow: 'find me',
   description: 'want to talk about a project, a board, or anything really? say hi.',
   introduction: "slack is the fastest way to reach me. email works too, it just takes longer.",
   links: [

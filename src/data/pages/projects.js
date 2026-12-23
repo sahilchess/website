@@ -15,7 +15,8 @@ export const projectCategories = [
 
 export const projectsPageData = {
   title: 'projects',
-  description: 'boards, games, and tools i have actually shipped. most have something you can click on.',
+  description:
+    'boards, games, and tools i have shipped, plus a few still on the bench. most have something you can click on.',
 }
 
 const kicanvas = (path) =>
@@ -153,7 +154,7 @@ export const projects = [
     category: 'games',
     featured: true,
     description:
-      'chess with every rule in: castling, en passant, promotion, threefold repetition, the fifty move rule. godot 4.',
+      'chess in godot 4 with every rule in, from en passant to the fifty move rule. play the computer, a friend online with a room code, or someone next to you.',
     repoUrl: 'https://github.com/sahilchess/GodotChess',
     link: 'https://sahilchess.itch.io/godot-chess',
     linkLabel: 'play',

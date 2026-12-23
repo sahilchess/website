@@ -15,47 +15,34 @@ Create a production build with `npm run build`, or serve that build locally with
 
 ```text
 src/
-	App.jsx                   Route handling and shared site shell
-	components/               Shared page components and navigation
+	App.jsx                   Route handling and the shared site shell
+	entry-server.jsx          Renders a route to HTML for the build-time prerender
+	components/               Navigation, command bar, project rows, seasonal particles
 	data/
 		pages/                  Content and metadata for the main site pages
-		blogPages/              Blog post template and category content
+		blogPages/              Blog post template and the (currently empty) post list
+	lib/                      Navigation, GitHub activity, Markdown, and <head> helpers
 	pages/                    React views for each route
 	index.css                 Shared styles
+scripts/
+	prerender.js              Build step: static HTML per route, sitemap, llms.txt
 ```
 
-`npm run build` also runs `scripts/prerender.js`, which writes a static HTML file per route (`projects.html`, `about.html`, ...) with its own title, description, canonical URL, JSON-LD, and a plain-HTML copy of the page, so search engines and AI agents see real content without running JavaScript. It also generates `sitemap.xml`, `llms.txt`, and `llms-full.txt` from `src/data/`. Per-route titles and descriptions live in `src/data/pages/metadata.js`.
+`npm run build` also runs `scripts/prerender.js`, which writes a static HTML file per route (`projects.html`, `about.html`, ...) with its own title, description, canonical URL, and JSON-LD. The page content in those files is rendered from the same React components the browser runs, so search engines and AI agents see real content without running JavaScript and the two can't drift apart. It also generates `sitemap.xml`, `llms.txt`, and `llms-full.txt` from `src/data/`. Per-route titles and descriptions live in `src/data/pages/metadata.js`.
 
-The site uses client-side path routes such as `/home`, `/projects`, `/blog`, and `/blog/<slug>`. `src/App.jsx` maps those paths to page components. Keep content in `src/data/` and presentation/layout in `src/pages/` or `src/components/`.
+The site uses client-side path routes such as `/home`, `/projects`, `/blog`, and `/blog/<slug>`. `src/App.jsx` maps those paths to page components, and any link that starts with `/` changes the page without a reload. Keep content in `src/data/` and presentation/layout in `src/pages/` or `src/components/`.
+
+## Features
+
+- **Command bar**: press `/` or `Ctrl+K` (or the `cmd: /` button in the nav) and type, for example `ssh projects`, `play chess`, `ls hardware`, or `theme`. The commands are built from the same data as the pages in `src/components/CommandBar.jsx`.
+- **Shareable project sections**: the open tab on the projects page lives in the URL, such as `/projects?tab=hardware`.
+- **Last push dates**: project rows show "pushed 2d ago" from one request to the public GitHub API (`src/lib/github.js`). If GitHub can't be reached, the notes are simply left out.
+- **Seasons**: an inline script in `index.html` sets `data-season` on `<html>` by date: winter (Dec 1 to Jan 5, snow), spring (Mar 20 to Apr 30, petals), and autumn (Oct 1 to Nov 30, leaves). Colors and particle shapes live in `src/index.css`; particle counts in `src/components/SeasonParticles.jsx`. Type `season spring` in the command bar to preview one.
 
 ## Page Data
 
-Files in `src/data/pages/` hold the content for the main pages. For example, edit `home.js` for the home-page title and description, `projects.js` for project cards and category tabs, and `about.js` for About-page sections. `navigation.js` controls the primary navigation links, and `metadata.js` controls browser tab titles.
+Files in `src/data/pages/` hold the content for the main pages. For example, edit `home.js` for the home-page title and description, `projects.js` for project rows and category tabs, and `about.js` for About-page sections. `navigation.js` controls the primary navigation links, and `metadata.js` controls browser tab titles.
 
-## Editing Blog Posts
+## Blog
 
-Blog post data lives separately by category:
-
-```text
-src/data/blogPages/
-	template.js
-	index.js
-	process/page.js
-	builds/page.js
-	notes/page.js
-```
-
-To add a post:
-
-1. Copy the `blogPostTemplate` object from `template.js` into the `posts` array in the matching category's `page.js`.
-2. Give it a unique URL-safe `slug`. The article route will be `/blog/<slug>`.
-3. Set `category` to the folder's category key: `process`, `builds`, or `notes`.
-4. Fill in `title`, `date`, `readTime`, `excerpt`, and `detail`. The archive uses the summaries; the article page uses the title and Markdown body.
-5. Write the article in the `markdown` template string. Supported formatting includes `#` for the post title, `##` for sections, `###` for subsections, paragraphs, `-` bullet lists, and `>` blockquotes. The article title is rendered by the page, so the Markdown `#` line is omitted from the body. Section headings automatically appear in the article's contents sidebar.
-
-`src/data/blogPages/index.js` combines the category arrays and sorts them newest first. Keep each post's category key and date consistent so filtering and archive ordering work correctly.
-
-### Adding a Category
-
-Create a folder such as `src/data/blogPages/essays/` with a `page.js` that exports a `posts` array. Then import and include that array in `src/data/blogPages/index.js`, and add the matching `{ label, key }` entry to `blogCategories`. Use the same key in each post's `category` field.
-
+The blog is paused: `/blog` shows a "coming soon" page and `blogEntries` in `src/data/blogPages/index.js` is empty. `template.js` shows the shape of a post, and `src/pages/BlogPostPage.jsx` can render one at `/blog/<slug>` (supported Markdown: `##` sections, `###` subsections, paragraphs, `-` lists, and `>` quotes). The archive page that lists posts still needs to be rebuilt before the blog comes back.

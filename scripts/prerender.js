@@ -3,27 +3,23 @@
 // The site is a client-rendered SPA, so without this every route ships an
 // empty <div id="root">, and deep links only work through the 404.html
 // redirect (which GitHub Pages serves with a 404 status). This plugin writes
-// a real HTML file per route with its own <head> metadata, JSON-LD, and a
-// plain-markup copy of the page content. React replaces that markup on load,
-// so visitors see the normal app.
+// a real HTML file per route with its own <head> metadata and JSON-LD, with
+// the page itself rendered from the same React components the browser runs
+// (via src/entry-server.jsx). React replaces that markup on load.
 //
 // It also generates sitemap.xml, llms.txt, and llms-full.txt from src/data.
 import fs from 'node:fs'
 import path from 'node:path'
+import { createServer } from 'vite'
 import { routes, site, getPostMeta } from '../src/data/pages/metadata.js'
-import { homePageData, homeSections } from '../src/data/pages/home.js'
 import {
   projects,
   projectCategories,
-  projectsPageData,
   getBuildingProjects,
-  getFeaturedProjects,
 } from '../src/data/pages/projects.js'
 import { aboutPageData } from '../src/data/pages/about.js'
 import { findMePageData } from '../src/data/pages/findMe.js'
-import { navItems } from '../src/data/pages/navigation.js'
 import { blogEntries } from '../src/data/blogPages/index.js'
-import { renderMarkdownToHtml } from '../src/lib/markdown.js'
 
 const esc = (value = '') =>
   String(value)
@@ -133,103 +129,6 @@ function jsonLd(routeKey, meta) {
   return json.replace(/</g, '\\u003c')
 }
 
-// ---------- static page markup (mirrors the React components' classes) ----------
-
-const header = (title, description, slim = true) => `
-<header class="hero-panel${slim ? ' hero-panel-slim' : ''}"><div class="hero-copy">
-<h1 class="page-title${slim ? ' page-title-slim' : ''}">${esc(title)}<span class="title-cursor" aria-hidden="true"></span></h1>
-${description ? `<p class="hero-text">${esc(description)}</p>` : ''}
-</div></header>`
-
-const projectRow = (project) => `
-<li class="home-row${project.link ? ' has-demo' : ''}"><a class="link-row" href="${esc(project.repoUrl)}" rel="noreferrer" target="_blank"><span class="link-main"><span class="link-title">${esc(project.title)}</span><span class="link-desc">${esc(project.description)}</span></span></a>${
-  project.link
-    ? `<a class="project-demo row-demo" href="${esc(project.link)}" rel="noreferrer" target="_blank">${esc(project.linkLabel ?? 'try')}</a>`
-    : ''
-}</li>`
-
-function homeBody() {
-  const building = getBuildingProjects()
-  const featured = getFeaturedProjects().filter((p) => !p.building)
-  const column = (section, items, extra = '') => `
-<section class="home-column"><h2 class="section-label">${esc(section.label)}</h2><p class="section-note">${esc(section.note)}</p>
-${items.length ? `<ul class="link-list">${items.map(projectRow).join('')}</ul>` : ''}${extra}</section>`
-  return `<div class="home-page-shell">${header(homePageData.title, homePageData.description, false)}
-<div class="home-columns">
-${column(homeSections.building, building)}
-${column(homeSections.projects, featured, '<p class="section-more"><a href="/projects">all projects →</a></p>')}
-${column(homeSections.writing, [])}
-</div></div>`
-}
-
-function projectsBody() {
-  const groups = projectCategories
-    .filter((c) => c.key !== 'all')
-    .map((category) => {
-      const items = projects.filter((p) => p.category === category.key)
-      return `<h2 class="section-label">${esc(category.label)}</h2><ul class="link-list">${items.map(projectRow).join('')}</ul>`
-    })
-    .join('')
-  return `${header(projectsPageData.title, projectsPageData.description)}<section class="section-block">${groups}</section>`
-}
-
-function aboutBlock(block) {
-  if (block.type === 'paragraph') return `<p>${esc(block.text)}</p>`
-  if (block.type === 'subheading') return `<h3 class="about-subheading">${esc(block.text)}</h3>`
-  if (block.type === 'badges')
-    return `<ul class="tag-list">${block.items.map((i) => `<li class="language-badge"><span class="language-signature">${esc(i)}</span></li>`).join('')}</ul>`
-  if (block.type === 'list')
-    return `<ul class="${esc(block.className ?? 'about-list')}">${block.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`
-  return ''
-}
-
-function aboutBody() {
-  const sections = aboutPageData.sections
-    .map(
-      (s) =>
-        `<section class="about-section"><h2 class="section-label">${esc(s.title)}</h2>${s.blocks.map(aboutBlock).join('')}</section>`,
-    )
-    .join('')
-  return `${header(aboutPageData.title, aboutPageData.description)}<div class="about-body">${sections}</div>`
-}
-
-function findMeBody() {
-  const links = findMePageData.links
-    .map(
-      (l) =>
-        `<li><a class="link-row" href="${esc(l.href)}"${l.external ? ' rel="noreferrer" target="_blank"' : ''}><span class="link-main"><span class="link-title">${esc(l.label)}</span></span></a></li>`,
-    )
-    .join('')
-  return `${header(findMePageData.title, findMePageData.description)}<section class="section-block"><p class="section-note">${esc(findMePageData.introduction)}</p><ul class="link-list">${links}</ul></section>`
-}
-
-function blogBody() {
-  if (blogEntries.length === 0) {
-    return `${header('blog', 'notes, experiments, and the occasional reflection from the workbench and the terminal.')}<section class="section-block"><div class="coming-soon"><p class="coming-soon-title">coming soon</p><p class="coming-soon-text">i'm restarting the blog. posts will live here once the dust settles.</p></div></section>`
-  }
-  const items = blogEntries
-    .map(
-      (p) =>
-        `<li><a class="link-row" href="/blog/${esc(p.slug)}"><span class="link-main"><span class="link-title">${esc(p.title)}</span><span class="link-desc">${esc(p.excerpt)}</span></span></a></li>`,
-    )
-    .join('')
-  return `${header('blog', 'notes, experiments, and the occasional reflection from the workbench and the terminal.')}<section class="section-block"><ul class="link-list">${items}</ul></section>`
-}
-
-function postBody(post) {
-  return `<section class="section-block"><div class="blog-article-shell"><article class="blog-article-main"><h1 class="blog-article-title">${esc(post.title)}</h1><div class="blog-article-body">${renderMarkdownToHtml(post.markdown)}</div></article></div></section>`
-}
-
-function shell(pageKey, body) {
-  const nav = navItems
-    .map((item) => {
-      const active = item.href === `/${pageKey}` || (pageKey === 'blog-post' && item.href === '/blog')
-      return `<a${active ? ' class="active"' : ''} href="${item.href}"><span class="nav-label">${esc(item.label)}</span></a>`
-    })
-    .join('')
-  return `<main class="app-shell"><nav class="topnav" aria-label="Primary navigation">${nav}</nav><div class="site-frame">${body}</div></main>`
-}
-
 // ---------- head rewriting ----------
 
 function setTag(html, pattern, replacement) {
@@ -237,7 +136,7 @@ function setTag(html, pattern, replacement) {
   return html.replace(pattern, replacement)
 }
 
-function renderPage(template, { routeKey, meta, body, canonicalPath = meta.path }) {
+function renderPage(template, markup, { routeKey, meta, canonicalPath = meta.path }) {
   const url = absolute(canonicalPath)
   let html = template
   html = setTag(html, /<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`)
@@ -254,7 +153,8 @@ function renderPage(template, { routeKey, meta, body, canonicalPath = meta.path 
     `<script type="application/ld+json">${jsonLd(routeKey, meta)}</script>`,
   )
   if (meta.noindex) html = html.replace('</head>', '    <meta name="robots" content="noindex" />\n  </head>')
-  html = setTag(html, /<div id="root"><\/div>/, `<div id="root">${shell(routeKey, body)}</div>`)
+  // A function, so a "$" in the page text is not read as a replacement pattern.
+  html = setTag(html, /<div id="root"><\/div>/, () => `<div id="root">${markup}</div>`)
   return html
 }
 
@@ -373,33 +273,41 @@ export default function prerender() {
     configResolved(config) {
       outDir = path.resolve(config.root, config.build.outDir)
     },
-    closeBundle() {
+    async closeBundle() {
       const templatePath = path.join(outDir, 'index.html')
       const template = fs.readFileSync(templatePath, 'utf8')
 
       const entries = [
-        { file: 'index.html', routeKey: 'home', meta: routes.home, body: homeBody() },
+        { file: 'index.html', routeKey: 'home', meta: routes.home },
         // /home is a duplicate of / and points its canonical there.
-        { file: 'home.html', routeKey: 'home', meta: routes.home, body: homeBody(), inSitemap: false },
-        { file: 'projects.html', routeKey: 'projects', meta: routes.projects, body: projectsBody() },
-        { file: 'about.html', routeKey: 'about', meta: routes.about, body: aboutBody() },
-        { file: 'find-me.html', routeKey: 'find-me', meta: routes['find-me'], body: findMeBody() },
-        { file: 'blog.html', routeKey: 'blog', meta: routes.blog, body: blogBody() },
+        { file: 'home.html', routeKey: 'home', meta: routes.home, inSitemap: false },
+        { file: 'projects.html', routeKey: 'projects', meta: routes.projects },
+        { file: 'about.html', routeKey: 'about', meta: routes.about },
+        { file: 'find-me.html', routeKey: 'find-me', meta: routes['find-me'] },
+        { file: 'blog.html', routeKey: 'blog', meta: routes.blog },
         ...blogEntries.map((post) => ({
           file: `blog/${post.slug}.html`,
           routeKey: 'blog-post',
           meta: getPostMeta(post.slug),
-          body: postBody(post),
         })),
       ]
+
+      // A short-lived Vite server compiles the JSX so Node can render the pages.
+      const vite = await createServer({
+        server: { middlewareMode: true, hmr: false, watch: null },
+        appType: 'custom',
+        logLevel: 'error',
+      })
+      const { render } = await vite.ssrLoadModule('/src/entry-server.jsx')
 
       // GitHub Pages serves /projects from projects.html without a redirect,
       // so URLs stay slash-free and match the canonical tags.
       for (const entry of entries) {
         const target = path.join(outDir, entry.file)
         fs.mkdirSync(path.dirname(target), { recursive: true })
-        fs.writeFileSync(target, renderPage(template, entry))
+        fs.writeFileSync(target, renderPage(template, render(entry.meta.path), entry))
       }
+      await vite.close()
 
       fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemap(entries))
       fs.writeFileSync(path.join(outDir, 'llms.txt'), llmsTxt())

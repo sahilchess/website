@@ -8,26 +8,25 @@
       try {
         var root = document.documentElement
         var stored = localStorage.getItem('theme')
-        var t =
+        root.dataset.theme =
           stored === 'light' || stored === 'dark'
             ? stored
             : matchMedia('(prefers-color-scheme: light)').matches
               ? 'light'
               : 'dark'
-        root.dataset.theme = t
-        // Seasonal styling layered on top of dark/light: Dec 1 through Jan 5.
+        // Seasonal styling layered on top of dark/light, picked by month and day:
+        // winter Dec 1 to Jan 5, spring Mar 20 to Apr 30, autumn Oct 1 to Nov 30.
         var now = new Date()
-        var m = now.getMonth()
-        if (m === 11 || (m === 0 && now.getDate() <= 5)) root.dataset.season = 'winter'
-        var colors = {
-          dark: '#070402',
-          light: '#faf7f2',
-          'winter-dark': '#0d1f3c',
-          'winter-light': '#f3f7fc'
-        }
-        var key = root.dataset.season ? root.dataset.season + '-' + t : t
-        var meta = document.querySelector('meta[name="theme-color"]')
-        if (meta) meta.setAttribute('content', colors[key])
+        var day = (now.getMonth() + 1) * 100 + now.getDate()
+        var season =
+          day >= 1201 || day <= 105
+            ? 'winter'
+            : day >= 320 && day <= 430
+              ? 'spring'
+              : day >= 1001 && day <= 1130
+                ? 'autumn'
+                : ''
+        if (season) root.dataset.season = season
       } catch (e) {}
     </script>
     <meta
@@ -70,6 +69,8 @@
       }
     </script>
     <title>Sahil Dasari | Home</title>
+    <!-- Project rows fade in with JavaScript; without it they simply show. -->
+    <noscript><style>.project-item { opacity: 1 !important; }</style></noscript>
   </head>
   <body>
     <div id="root"></div>

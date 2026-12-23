@@ -1,41 +1,11 @@
 import PageHeader from '../components/PageHeader'
+import ProjectRow from '../components/ProjectRow'
 import { homePageData, homeSections } from '../data/pages/home'
 import { getBuildingProjects, getFeaturedProjects } from '../data/pages/projects'
-
-function ProjectRow({ project, index }) {
-  return (
-    <li className={project.link ? 'home-row has-demo' : 'home-row'}>
-      <a
-        className="link-row"
-        href={project.repoUrl}
-        rel="noreferrer"
-        target="_blank"
-        style={{ '--row-index': index }}
-      >
-        <span className="link-main">
-          <span className="link-title">
-            {project.title}
-            <span className="link-arrow" aria-hidden="true">↗</span>
-          </span>
-          <span className="link-desc">{project.description}</span>
-        </span>
-      </a>
-      {project.link ? (
-        <a
-          aria-label={`${project.linkLabel ?? 'try'}: ${project.title}`}
-          className="project-demo row-demo"
-          href={project.link}
-          rel="noreferrer"
-          target="_blank"
-        >
-          {project.linkLabel ?? 'try'}
-        </a>
-      ) : null}
-    </li>
-  )
-}
+import { useRepoActivity } from '../lib/github'
 
 export default function HomePage() {
+  const pushedAgo = useRepoActivity()
   const building = getBuildingProjects()
   const featured = getFeaturedProjects().filter(
     (project) => !project.building,
@@ -49,9 +19,16 @@ export default function HomePage() {
         <section className="home-column">
           <h2 className="section-label">{homeSections.building.label}</h2>
           <p className="section-note">{homeSections.building.note}</p>
-          <ul className="link-list">
+          <ul className="project-list">
             {building.map((project, index) => (
-              <ProjectRow index={index} key={project.slug} project={project} />
+              <ProjectRow
+                data-revealed
+                key={project.slug}
+                project={project}
+                style={{ '--row-index': index }}
+                // A blank line holds the space so rows don't jump when GitHub answers.
+                updated={pushedAgo(project) ?? '\u00a0'}
+              />
             ))}
           </ul>
         </section>
@@ -59,9 +36,14 @@ export default function HomePage() {
         <section className="home-column">
           <h2 className="section-label">{homeSections.projects.label}</h2>
           <p className="section-note">{homeSections.projects.note}</p>
-          <ul className="link-list">
+          <ul className="project-list">
             {featured.map((project, index) => (
-              <ProjectRow index={index} key={project.slug} project={project} />
+              <ProjectRow
+                data-revealed
+                key={project.slug}
+                project={project}
+                style={{ '--row-index': index }}
+              />
             ))}
           </ul>
           <p className="section-more">

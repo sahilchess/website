@@ -1,0 +1,163 @@
+import { useEffect, useRef, useState } from 'react'
+import { findMePageData } from '../data/pages/findMe'
+import { navItems } from '../data/pages/navigation'
+import { projectCategories, projects } from '../data/pages/projects'
+import { navigate } from '../lib/navigate'
+
+const MAX_RESULTS = 8
+const seasons = ['winter', 'spring', 'autumn', 'off']
+
+const openTab = (href) => () => window.open(href, '_blank', 'noreferrer')
+const host = (href) => new URL(href).hostname.replace(/^www\./, '')
+
+// Everything the bar can run, built from the same data the pages use.
+function buildCommands({ theme, onSeason, onToggleTheme }) {
+  return [
+    ...navItems.map((item) => ({
+      verb: 'ssh',
+      label: item.label,
+      run: () => navigate(item.href),
+    })),
+    {
+      verb: 'theme',
+      label: theme === 'light' ? 'dark' : 'light',
+      run: onToggleTheme,
+    },
+    ...projectCategories
+      .filter((category) => category.key !== 'all')
+      .map((category) => ({
+        verb: 'ls',
+        label: category.key,
+        hint: 'projects',
+        run: () => navigate(`/projects?tab=${category.key}`),
+      })),
+    ...projects
+      .filter((project) => project.link)
+      .map((project) => ({
+        verb: project.linkLabel ?? 'try',
+        label: project.title,
+        hint: host(project.link),
+        run: openTab(project.link),
+      })),
+    ...projects.map((project) => ({
+      verb: 'repo',
+      label: project.title,
+      hint: 'github',
+      run: openTab(project.repoUrl),
+    })),
+    ...findMePageData.links.map((link) => ({
+      verb: link.external ? 'open' : 'mail',
+      label: link.label,
+      run: link.external ? openTab(link.href) : () => window.location.assign(link.href),
+    })),
+    ...seasons.map((season) => ({
+      verb: 'season',
+      label: season,
+      hint: 'preview',
+      run: () => onSeason(season === 'off' ? '' : season),
+    })),
+  ]
+}
+
+// Keeps commands containing every typed word, with the ones that start with the query first.
+function search(commands, query) {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
+  const typed = words.join(' ')
+  const text = (command) => `${command.verb} ${command.label}`.toLowerCase()
+  const rank = (command) =>
+    text(command).startsWith(typed) ? 0 : command.label.toLowerCase().startsWith(typed) ? 1 : 2
+
+  return commands
+    .filter((command) => words.every((word) => text(command).includes(word)))
+    .sort((a, b) => rank(a) - rank(b))
+    .slice(0, MAX_RESULTS)
+}
+
+// Terminal-style launcher, opened with / or ctrl+k (or the "cmd: /" button in the nav).
+// It is only mounted while open, so every open starts with an empty prompt.
+export default function CommandBar({ theme, onClose, onSeason, onToggleTheme }) {
+  const [query, setQuery] = useState('')
+  const [active, setActive] = useState(0)
+  const results = search(buildCommands({ theme, onSeason, onToggleTheme }), query)
+
+  // Focus the prompt on open, and hand focus back to whatever had it
+  // (usually the nav button) when the bar closes.
+  const inputRef = useRef(null)
+  const [opener] = useState(() => document.activeElement)
+
+  useEffect(() => {
+    inputRef.current.focus()
+    return () => opener?.focus?.()
+  }, [opener])
+
+  function run(command) {
+    onClose()
+    command.run()
+  }
+
+  function handleKeyDown(event) {
+    if (event.key === 'Escape') {
+      onClose()
+    } else if (event.key === 'Enter' && results[active]) {
+      run(results[active])
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      const step = event.key === 'ArrowDown' ? 1 : -1
+      setActive((active + step + results.length) % Math.max(results.length, 1))
+    } else if (event.key !== 'Tab') {
+      return
+    }
+    // Tab is swallowed too: the prompt is the only thing to focus while the bar is open.
+    event.preventDefault()
+  }
+
+  return (
+    <div className="cmd-backdrop" onMouseDown={onClose}>
+      <div
+        aria-label="Command bar"
+        aria-modal="true"
+        className="cmd"
+        role="dialog"
+        onMouseDown={(event) => event.stopPropagation()}
+      >
+        <label className="cmd-prompt">
+          <span aria-hidden="true">sahil@dev:~$</span>
+          <input
+            aria-label="Type a command"
+            autoCapitalize="off"
+            autoComplete="off"
+            placeholder="ssh projects"
+            ref={inputRef}
+            spellCheck={false}
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value)
+              setActive(0)
+            }}
+            onKeyDown={handleKeyDown}
+          />
+        </label>
+        {results.length > 0 ? (
+          <ul className="cmd-list" role="listbox">
+            {results.map((command, index) => (
+              <li
+                aria-selected={index === active}
+                className="cmd-item"
+                key={`${command.verb} ${command.label}`}
+                role="option"
+                onClick={() => run(command)}
+                onMouseMove={() => setActive(index)}
+              >
+                <span className="cmd-verb">{command.verb}</span>
+                <span>{command.label.toLowerCase()}</span>
+                {command.hint ? <span className="cmd-hint">{command.hint}</span> : null}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="cmd-empty">command not found: {query.trim()}</p>
+        )}
+        <p className="cmd-help">↑↓ move · enter run · esc close</p>
+      </div>
+    </div>
+  )
+}

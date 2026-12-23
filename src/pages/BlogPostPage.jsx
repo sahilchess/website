@@ -1,19 +1,7 @@
 import { blogEntries } from '../data/blogPages'
 import { getMarkdownOutline, renderMarkdownToHtml } from '../lib/markdown'
 
-function getCurrentSlug() {
-  const [, maybeSlug] = window.location.pathname.split('/').filter(Boolean)
-  return maybeSlug || null
-}
-
-function navigateBackToBlog(event) {
-  event.preventDefault()
-  window.history.pushState({}, '', '/blog')
-  window.dispatchEvent(new PopStateEvent('popstate'))
-}
-
-export default function BlogPostPage() {
-  const slug = getCurrentSlug()
+export default function BlogPostPage({ slug }) {
   const post = blogEntries.find((entry) => entry.slug === slug) ?? null
 
   if (!post) {
@@ -22,7 +10,7 @@ export default function BlogPostPage() {
         <div className='blog-article-shell'>
           <div className='blog-article-main'>
             <div className='blog-article-header'>
-              <a className='back-link' href='/blog' onClick={navigateBackToBlog}>
+              <a className='back-link' href='/blog'>
                 ← back to writing
               </a>
             </div>
@@ -42,7 +30,7 @@ export default function BlogPostPage() {
       <div className='blog-article-shell'>
         <article className='blog-article-main'>
           <div className='blog-article-header'>
-            <a className='back-link' href='/blog' onClick={navigateBackToBlog}>
+            <a className='back-link' href='/blog'>
               ← back to writing
             </a>
             <div className='blog-article-kicker'>

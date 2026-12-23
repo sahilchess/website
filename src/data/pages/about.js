@@ -12,7 +12,6 @@ const aboutLanguageBadges = [
 
 export const aboutPageData = {
   title: 'about',
-  eyebrow: 'about',
   description: 'the longer version.',
   sections: [
     {
