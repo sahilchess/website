@@ -23,8 +23,16 @@ export default function ProjectsPage() {
     return projects.filter((project) => project.category === activeTab)
   }, [activeTab])
 
-  // Reveal each project once. Cards already seen stay visible across tab
-  // switches; only projects entering the viewport for the first time animate.
+  // Clear the revealed rows on a tab switch so the new list animates in.
+  const selectTab = (key) => {
+    if (key === activeTab) {
+      return
+    }
+    setRevealed(new Set())
+    setActiveTab(key)
+  }
+
+  // Reveal each project as it enters the viewport, once per tab visit.
   useEffect(() => {
     const list = listRef.current
 
@@ -119,14 +127,15 @@ export default function ProjectsPage() {
               className={activeTab === tab.key ? 'project-tab active' : 'project-tab'}
               key={tab.key}
               type="button"
-              onClick={() => setActiveTab(tab.key)}
+              onClick={() => selectTab(tab.key)}
             >
               {tab.label}
             </button>
           ))}
         </div>
 
-        <ul className="project-list" ref={listRef}>
+        {/* Keyed by tab so rows shared between tabs remount and animate again. */}
+        <ul className="project-list" key={activeTab} ref={listRef}>
           {visibleProjects.map((project, index) => (
             <li
               className="project-item"
