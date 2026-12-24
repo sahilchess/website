@@ -59,7 +59,7 @@ export const aboutPageData = {
       blocks: [
         {
           type: 'paragraph',
-          text: "chess (the username is not an accident), percussion, reading, writing, sketching, and photography. i also do olympiads like science olympiad and usaco, because i like problems that don't care how clever you think you are.",
+          text: "chess, percussion, reading, writing, sketching, and photography. i also do olympiads like science olympiad and usaco, because i like problems that don't care how clever you think you are.",
         },
         { type: 'subheading', text: 'what i write in' },
         { type: 'badges', items: aboutLanguageBadges },
@@ -71,8 +71,8 @@ export const aboutPageData = {
         {
           type: 'list',
           items: [
-            'finish nomad and ride it',
-            'start frc',
+            'build something that makes a difference in the world',
+            'contribute to my frc team and help them win states and qualify to nationals',
             'build a company around a real technical problem',
             'get into an ivy',
           ],
