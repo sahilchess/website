@@ -32,7 +32,7 @@ export const aboutPageData = {
         },
         {
           type: 'paragraph',
-          text: 'next is frc. bigger robots, bigger teams, harder problems.',
+          text: "now i'm programming lead on my frc team. bigger robots, bigger teams, harder problems.",
         },
       ],
     },
@@ -50,7 +50,7 @@ export const aboutPageData = {
       blocks: [
         {
           type: 'paragraph',
-          text: "i compete in fbla speaking events and the optimist oratorical contest, and i've placed top 3 at both the state and national level.",
+          text: "i compete in fbla speaking events and the optimist oratorical contest. in fbla, i've placed 1st at state and 4th at nationals.",
         },
       ],
     },
@@ -72,7 +72,7 @@ export const aboutPageData = {
           type: 'list',
           items: [
             'build something that makes a difference in the world',
-            'contribute to my frc team and help them win states and qualify to nationals',
+            'contribute to my frc team and help them win states and qualify for worlds',
             'build a company around a real technical problem',
             'get into an ivy',
           ],

@@ -10,7 +10,7 @@ export const findMePageData = {
     },
     {
       label: 'GitHub',
-      href: 'https://github.com/sahilchess',
+      href: 'https://github.com/sahildasari',
       external: true,
     },
     {

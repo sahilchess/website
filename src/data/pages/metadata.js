@@ -8,7 +8,7 @@ export const site = {
   name: 'Sahil Dasari',
   image: 'https://sahildasari.dev/og.png',
   imageAlt: 'Sahil Dasari, student and hardware maker',
-  github: 'https://github.com/sahilchess',
+  github: 'https://github.com/sahildasari',
   itch: 'https://sahilchess.itch.io',
   // Hackatime user (the Slack member ID), used for the public coding-time stats.
   hackatime: 'U05D9BJD4UC',
