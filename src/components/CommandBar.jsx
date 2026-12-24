@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { findMePageData } from '../data/pages/findMe'
 import { navItems } from '../data/pages/navigation'
-import { projectCategories, projects } from '../data/pages/projects'
+import { demoPath, projectCategories, projects } from '../data/pages/projects'
 import { navigate } from '../lib/navigate'
+import { seasonNames } from './SeasonParticles'
 
 const MAX_RESULTS = 8
-const seasons = ['winter', 'spring', 'autumn', 'off']
+const seasons = [...seasonNames, 'off']
 
 const openTab = (href) => () => window.open(href, '_blank', 'noreferrer')
 const host = (href) => new URL(href).hostname.replace(/^www\./, '')
@@ -18,6 +19,7 @@ function buildCommands({ theme, onSeason, onToggleTheme }) {
       label: item.label,
       run: () => navigate(item.href),
     })),
+    { verb: 'ssh', label: 'terminal', hint: 'the full shell', run: () => navigate('/terminal') },
     {
       verb: 'theme',
       label: theme === 'light' ? 'dark' : 'light',
@@ -36,8 +38,8 @@ function buildCommands({ theme, onSeason, onToggleTheme }) {
       .map((project) => ({
         verb: project.linkLabel ?? 'try',
         label: project.title,
-        hint: project.embed ? 'here' : host(project.link),
-        run: project.embed ? () => navigate(`/play/${project.slug}`) : openTab(project.link),
+        hint: demoPath(project) ? 'here' : host(project.link),
+        run: demoPath(project) ? () => navigate(demoPath(project)) : openTab(project.link),
       })),
     ...projects.map((project) => ({
       verb: 'repo',

@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import CommandBar from './components/CommandBar'
 import SeasonParticles from './components/SeasonParticles'
 import SiteNav from './components/SiteNav'
+import { motto } from './data/pages/home'
 import { getRouteMeta } from './data/pages/metadata'
+import { navItems } from './data/pages/navigation'
 import { applyRouteMeta } from './lib/headMeta'
 import { navigate } from './lib/navigate'
 import {
@@ -13,7 +16,8 @@ import {
   FindMePage,
   BlogPage,
   BlogPostPage,
-  PlayPage,
+  DemoPage,
+  TerminalPage,
 } from './pages'
 
 const pageMap = {
@@ -23,8 +27,13 @@ const pageMap = {
   'find-me': FindMePage,
   blog: BlogPage,
   'blog-post': BlogPostPage,
-  play: PlayPage,
+  play: DemoPage,
+  pcb: DemoPage,
+  terminal: TerminalPage,
 }
+
+// Keyboard shortcuts: "g" then a page's first letter (g p = projects, g t = terminal).
+const goKeys = { ...Object.fromEntries(navItems.map((item) => [item.label[0], item.href])), t: '/terminal' }
 
 // There is no document during the build-time prerender.
 const root = typeof document === 'undefined' ? null : document.documentElement
@@ -68,8 +77,9 @@ export default function App({ url }) {
   const [commandsOpen, setCommandsOpen] = useState(false)
 
   useEffect(() => {
-    // Update the rendered page whenever the browser history changes.
-    const handleRouteChange = () => setRoute(readLocation())
+    // Update the rendered page whenever the browser history changes. The update
+    // is flushed right away so a page-change fade captures the new page.
+    const handleRouteChange = () => flushSync(() => setRoute(readLocation()))
 
     // Internal links change the page in place instead of reloading the site.
     function handleClick(event) {
@@ -82,6 +92,8 @@ export default function App({ url }) {
       }
     }
 
+    let goPressedAt = 0
+
     function handleKey(event) {
       const typing = event.target.closest?.('input, textarea, [contenteditable]')
       const shortcut = event.key === 'k' && (event.metaKey || event.ctrlKey)
@@ -89,6 +101,18 @@ export default function App({ url }) {
       if (shortcut || (event.key === '/' && !typing)) {
         event.preventDefault()
         setCommandsOpen(true)
+      } else if (typing || event.metaKey || event.ctrlKey || event.altKey) {
+        // Leave typing and browser shortcuts alone.
+      } else if (event.key === 'g') {
+        goPressedAt = Date.now()
+      } else if (goKeys[event.key] && Date.now() - goPressedAt < 1000) {
+        goPressedAt = 0
+        navigate(goKeys[event.key])
+      } else if (event.key === 'j' || event.key === 'k') {
+        // j and k walk down and up the project rows; enter opens the focused one.
+        const rows = [...document.querySelectorAll('.project-main')]
+        const index = rows.indexOf(document.activeElement) + (event.key === 'j' ? 1 : -1)
+        rows[Math.max(0, Math.min(rows.length - 1, index))]?.focus()
       }
     }
 
@@ -132,8 +156,8 @@ export default function App({ url }) {
 
   return (
     <main className="app-shell">
-      {/* Nothing falls across a game while it is being played. */}
-      <SeasonParticles season={route.page === 'play' ? '' : season} />
+      {/* Nothing falls across a game or a board while it is in use. */}
+      <SeasonParticles season={pageMap[route.page] === DemoPage ? '' : season} />
       {/* Shared sidebar stays mounted across all routes. */}
       <SiteNav
         currentPage={route.page}
@@ -143,13 +167,21 @@ export default function App({ url }) {
       />
       {/* The centered content area changes per page but shares the same shell. */}
       <div className="site-frame">
-        <Page search={route.search} slug={route.slug} />
+        <Page
+          page={route.page}
+          search={route.search}
+          season={season}
+          slug={route.slug}
+          theme={theme}
+          onSeason={setSeason}
+          onToggleTheme={toggleTheme}
+        />
       </div>
       {/* The motto stays pinned to the bottom of the screen; hover or tap it for the translation. */}
       <footer className="site-footer">
         <p tabIndex={0}>
-          <span lang="la">aut viam inveniam aut faciam</span>
-          <span className="motto-translation">i&apos;ll either find a way or make one</span>
+          <span lang="la">{motto.latin}</span>
+          <span className="motto-translation">{motto.english}</span>
         </p>
       </footer>
       {commandsOpen ? (

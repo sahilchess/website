@@ -4,10 +4,14 @@ import { useMemo } from 'react'
 const seasons = {
   winter: { count: 48, scale: 1 },
   spring: { count: 22, scale: 2.2 },
+  summer: { count: 16, scale: 1.2 },
   autumn: { count: 18, scale: 2.6 },
 }
 
-// Lightweight CSS overlay: snow in winter, petals in spring, leaves in autumn.
+export const seasonNames = Object.keys(seasons)
+
+// Lightweight CSS overlay: snow in winter, petals in spring, fireflies in summer,
+// leaves in autumn.
 // The look of each particle lives in index.css, keyed off data-season on <html>.
 export default function SeasonParticles({ season }) {
   const particles = useMemo(() => {
@@ -22,6 +26,8 @@ export default function SeasonParticles({ season }) {
       delay: -Math.random() * 18,
       opacity: 0.35 + Math.random() * 0.55,
       drift: (Math.random() - 0.5) * 120,
+      // Only fireflies use this: they hover at a height instead of falling.
+      height: Math.random() * 80,
     }))
   }, [season])
 
@@ -43,6 +49,7 @@ export default function SeasonParticles({ season }) {
             animationDuration: `${p.duration}s`,
             animationDelay: `${p.delay}s`,
             '--drift': `${p.drift}px`,
+            '--height': `${p.height}vh`,
           }}
         />
       ))}

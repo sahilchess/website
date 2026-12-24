@@ -6,8 +6,11 @@
 // and punctuation. If a project was also tracked under other names, list them
 // in `hackatime`.
 //
-// A project with `embed` is playable on the site: its demo button opens
-// /play/<slug> instead of leaving for itch.io.
+// Some demos open on the site instead of leaving it (see demoPath below):
+//   `embed` makes a game playable at /play/<slug>. `upload` is the id in
+//           itch.io's "Embed game" link; it changes if the build is re-uploaded
+//           as a new file, so update it then.
+//   `pcb`   lists KiCad files in the repo to show in the viewer at /pcb/<slug>.
 //
 // Every project should either have a live thing to look at (`link`) or a repo
 // that actually documents the build. If a demo goes down, drop the `link` or
@@ -53,6 +56,7 @@ export const projects = [
     hackatime: ['The-Pikachu-Devboard'],
     link: kicanvas('Pokemon-Devboard/tree/main/PCB_DESIGN'),
     linkLabel: 'view pcb',
+    pcb: ['PCB_DESIGN/pokemon_devboard.kicad_pcb', 'PCB_DESIGN/pokemon_devboard.kicad_sch'],
   },
   {
     slug: 'teeter',
@@ -70,6 +74,9 @@ export const projects = [
     building: true,
     description: 'a devboard with sensors built right onto the board.',
     repoUrl: 'https://github.com/sahilchess/PolySense',
+    link: kicanvas('PolySense'),
+    linkLabel: 'view pcb',
+    pcb: ['PolySense.kicad_pcb', 'PolySense.kicad_sch'],
   },
   {
     slug: 'nomad',
@@ -90,6 +97,7 @@ export const projects = [
     repoUrl: 'https://github.com/sahilchess/keystone',
     link: kicanvas('keystone'),
     linkLabel: 'view pcb',
+    pcb: ['keystone.kicad_pcb', 'keystone.kicad_sch'],
   },
   {
     slug: 'the-flying-charizard',
@@ -101,6 +109,7 @@ export const projects = [
     repoUrl: 'https://github.com/sahilchess/The-Flying-Charizard',
     link: kicanvas('The-Flying-Charizard/tree/main/hardware'),
     linkLabel: 'view pcb',
+    pcb: ['hardware/The Flying Charizard.kicad_pcb', 'hardware/The Flying Charizard.kicad_sch'],
   },
   {
     slug: 'santa-card',
@@ -111,6 +120,7 @@ export const projects = [
     repoUrl: 'https://github.com/sahilchess/SantaCard',
     link: kicanvas('SantaCard'),
     linkLabel: 'view pcb',
+    pcb: ['SantaCard.kicad_pcb', 'SantaCard.kicad_sch'],
   },
   {
     slug: 'dino-game',
@@ -129,6 +139,9 @@ export const projects = [
     description:
       'a poké ball christmas ornament with 8 leds chasing around it, driven by a 555 timer and a 4017 counter. no microcontroller.',
     repoUrl: 'https://github.com/sahilchess/poke-ornament',
+    link: kicanvas('poke-ornament'),
+    linkLabel: 'view pcb',
+    pcb: ['poke-ornament.kicad_pcb', 'poke-ornament.kicad_sch'],
   },
   {
     slug: 'pokemon-usb-hub',
@@ -167,9 +180,6 @@ export const projects = [
       'chess in godot 4 with every rule in, from en passant to the fifty move rule. play the computer, a friend online with a room code, or someone next to you.',
     repoUrl: 'https://github.com/sahilchess/GodotChess',
     hackatime: ['chess king♟️👑', 'CursedChess', 'sahilchess'],
-    // Makes the game playable on the site at /play/godotchess. `upload` is the
-    // id in itch.io's "Embed game" link; it changes if the build is re-uploaded
-    // as a new file, so update it then.
     embed: { upload: 21768161, width: 900, height: 900 },
     link: 'https://sahilchess.itch.io/godot-chess',
     linkLabel: 'play',
@@ -184,6 +194,7 @@ export const projects = [
     hackatime: ['awesome-game'],
     link: 'https://sahilchess.itch.io/fruity-frenzy',
     linkLabel: 'play',
+    embed: { upload: 14419958, width: 1152, height: 648 },
   },
   {
     slug: 'santas-sleigh-ride',
@@ -194,6 +205,8 @@ export const projects = [
     repoUrl: 'https://github.com/sahilchess/santas-sleigh-ride',
     link: 'https://sahilchess.itch.io/santas-sleigh-ride',
     linkLabel: 'play',
+    // Square: the game letterboxes itself inside itch.io's wider frame.
+    embed: { upload: 21520369, width: 640, height: 640 },
   },
   {
     slug: 'whack-a-stelle',
@@ -204,6 +217,7 @@ export const projects = [
     hackatime: ['onekey project 1'],
     link: 'https://sahilchess.itch.io/whack-a-stelle',
     linkLabel: 'play',
+    embed: { upload: 18417261, width: 1000, height: 1000 },
   },
   {
     slug: 'new-misc-items',
@@ -345,6 +359,13 @@ export const projects = [
     repoUrl: 'https://github.com/sahilchess/USACO-Preparation-Tracker',
   },
 ]
+
+// Where a project's demo opens on the site, or null if it opens elsewhere.
+export function demoPath(project) {
+  if (project.embed) return `/play/${project.slug}`
+  if (project.pcb) return `/pcb/${project.slug}`
+  return null
+}
 
 export function getFeaturedProjects() {
   return projects.filter((project) => project.featured)

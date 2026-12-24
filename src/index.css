@@ -112,6 +112,34 @@
   --flake: #cf5a1c;
 }
 
+:root[data-season='summer'] {
+  --bg: #0a1420;
+  --text: #f4f1e6;
+  --muted: rgba(244, 241, 230, 0.78);
+  --subtle: rgba(244, 241, 230, 0.52);
+  --accent: #f0b93a;
+  --accent-bright: #ffd877;
+  --line: rgba(240, 200, 110, 0.16);
+  --flake: #ffe08a;
+}
+
+:root[data-season='summer'][data-theme='light'] {
+  --bg: #fdf8ea;
+  --text: #2a2212;
+  --muted: rgba(42, 34, 18, 0.74);
+  --subtle: rgba(42, 34, 18, 0.5);
+  --accent: #935500;
+  --accent-bright: #7a4700;
+  --line: rgba(42, 34, 18, 0.14);
+  --flake: #e0a31a;
+}
+
+:root[data-season='summer'] body {
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(240, 185, 58, 0.09), transparent 60%),
+    var(--bg);
+}
+
 :root[data-season='spring'] body {
   background:
     radial-gradient(1100px 520px at 85% -10%, rgba(242, 145, 178, 0.1), transparent 60%),
@@ -176,9 +204,60 @@ textarea {
 }
 
 .home-page-shell {
+  position: relative;
   display: grid;
   min-height: calc(100vh - 14rem);
   align-content: center;
+}
+
+/* Copper traces beside the home title. They only show where there is room. */
+.hero-traces {
+  position: absolute;
+  top: 0.5rem;
+  right: 0;
+  display: none;
+  width: 360px;
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent) 45%, transparent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.hero-traces path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trace-draw 1.1s ease forwards;
+}
+
+.hero-traces path:nth-of-type(2) {
+  animation-delay: 0.15s;
+}
+
+.hero-traces path:nth-of-type(3) {
+  animation-delay: 0.3s;
+}
+
+.hero-traces path:nth-of-type(4) {
+  animation-delay: 0.45s;
+}
+
+/* The vias appear once their traces have arrived. */
+.hero-traces circle {
+  opacity: 0;
+  animation: rise-in 0.3s ease 1.2s forwards;
+}
+
+@keyframes trace-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (min-width: 1100px) {
+  .hero-traces {
+    display: block;
+  }
 }
 
 .home-stats {
@@ -427,6 +506,38 @@ textarea {
   }
 }
 
+/* Fireflies: glowing dots that hover, wander, and blink instead of falling. */
+:root[data-season='summer'] .particle {
+  top: var(--height, 40vh);
+  box-shadow: 0 0 8px 2px var(--flake);
+  animation-name: firefly;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes firefly {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    transform: translate3d(var(--drift, 0px), -4vh, 0);
+    opacity: 0.9;
+  }
+  45% {
+    transform: translate3d(calc(var(--drift, 0px) * -0.6), 3vh, 0);
+    opacity: 0.15;
+  }
+  70% {
+    transform: translate3d(calc(var(--drift, 0px) * 0.5), -7vh, 0);
+    opacity: 1;
+  }
+  85% {
+    transform: translate3d(calc(var(--drift, 0px) * 0.2), -3vh, 0);
+    opacity: 0.2;
+  }
+}
+
 /* The title font ships its own colors, so each season repaints it by clipping
    a background to the glyphs. Decoration only. */
 :root[data-season] :is(.page-title, .coming-soon-title, .blog-article-title) {
@@ -601,6 +712,22 @@ textarea {
   transform: translate(2px, -2px);
 }
 
+/* The latest commit message on an in-progress project: one line, cut off if long. */
+.project-commit {
+  overflow: hidden;
+  color: var(--subtle);
+  font-family: 'Google Sans Code', monospace;
+  font-size: 0.72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Rows reached with the j and k keys. */
+.project-main:focus-visible {
+  outline: 1px dashed var(--accent);
+  outline-offset: 5px;
+}
+
 /* Hours logged on Hackatime, shown as a small badge beside a project title. */
 .project-hours {
   display: inline-block;
@@ -699,6 +826,8 @@ textarea {
   gap: 0.3rem;
   flex: 1;
   min-width: 0;
+  /* Leaves room around a row brought into view with the j and k keys. */
+  scroll-margin-block: 5rem;
 }
 
 .project-side:empty {
@@ -750,30 +879,31 @@ textarea {
   color: var(--bg);
 }
 
-/* A game embedded from itch.io, in the game's own shape: as wide as the column
-   allows, but short enough to fit on screen under the page title. */
-.game-frame {
+/* A game or circuit board shown on the site, in its own shape: as wide as the
+   column allows, but short enough to fit on screen under the page title. */
+.demo-frame {
+  max-width: 960px;
   width: min(
     100%,
-    calc(var(--game-width) * 1px),
-    calc((100vh - 16rem) * var(--game-width) / var(--game-height))
+    calc((100vh - 16rem) * var(--frame-width) / var(--frame-height))
   );
   /* Never so short that a small window makes the game unplayable. */
   min-width: min(100%, 20rem);
-  aspect-ratio: var(--game-width) / var(--game-height);
+  aspect-ratio: var(--frame-width) / var(--frame-height);
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 8px;
 }
 
-.game-frame iframe {
+.demo-frame iframe,
+.demo-frame kicanvas-embed {
   display: block;
   width: 100%;
   height: 100%;
   border: 0;
 }
 
-.game-links {
+.demo-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 1.4rem;
@@ -1108,6 +1238,149 @@ textarea {
   padding-block: 0.55rem;
   border-top: 1px solid var(--line);
   font-size: 0.72rem;
+}
+
+/* The /terminal page: a screen that scrolls inside itself, like the real thing. */
+.terminal {
+  max-height: max(18rem, calc(100vh - 17rem));
+  margin-top: 1.5rem;
+  padding: 1rem 1.1rem;
+  overflow-y: auto;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 10px;
+  color: var(--muted);
+  font-family: 'Google Sans Code', monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  cursor: text;
+}
+
+.terminal p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.terminal-entry {
+  margin-bottom: 0.7rem;
+}
+
+.terminal-prompt {
+  color: var(--accent);
+}
+
+.terminal-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.terminal-line input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  caret-color: var(--accent);
+  font: inherit;
+}
+
+.neofetch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 2rem;
+  margin: 0.4rem 0 0.7rem;
+}
+
+.neofetch pre {
+  margin: 0;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.neofetch-name {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.neofetch dl {
+  margin: 0;
+}
+
+.neofetch dl div {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.neofetch dt {
+  flex: none;
+  width: 5.2rem;
+  color: var(--accent);
+}
+
+.neofetch dd {
+  margin: 0;
+}
+
+.terminal .neofetch-swatches {
+  display: flex;
+  margin-top: 0.5rem;
+}
+
+.neofetch-swatches span {
+  width: 1.6rem;
+  height: 0.8rem;
+}
+
+/* The game on the not-found page. */
+.lost-cursor canvas {
+  display: block;
+  width: 100%;
+  max-width: 46rem;
+  height: 190px;
+  margin-top: 0.6rem;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+@media (max-width: 700px) {
+  /* 16px keeps phones from zooming in when the prompt is focused. */
+  .terminal-line input {
+    font-size: 1rem;
+  }
+}
+
+/* Page changes: only the content area fades over; the nav, footer, and
+   particles stay put. */
+:root {
+  view-transition-name: none;
+}
+
+.site-frame {
+  view-transition-name: page;
+}
+
+::view-transition-old(page) {
+  animation: page-out 0.12s ease both;
+}
+
+::view-transition-new(page) {
+  animation: rise-in 0.24s ease 0.08s both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
 }
 
 @keyframes rise-in {

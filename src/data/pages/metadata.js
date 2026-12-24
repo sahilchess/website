@@ -1,7 +1,7 @@
 // Per-route metadata shared by the app (client-side navigation) and the
 // build-time prerender in scripts/prerender.js (what crawlers and AI agents see).
 import { blogEntries } from '../blogPages/index.js'
-import { projects } from './projects.js'
+import { demoPath, projects } from './projects.js'
 
 export const site = {
   url: 'https://sahildasari.dev',
@@ -38,6 +38,12 @@ export const routes = {
     title: 'Sahil Dasari | Find Me',
     description: 'Reach Sahil Dasari on Hack Club Slack, GitHub, itch.io, or by email.',
   },
+  terminal: {
+    path: '/terminal',
+    title: 'Sahil Dasari | Terminal',
+    description:
+      "A small terminal for exploring Sahil Dasari's projects. Try ls, cat, open, and neofetch.",
+  },
   blog: {
     path: '/blog',
     title: 'Sahil Dasari | Blog',
@@ -58,15 +64,21 @@ export function getPostMeta(slug) {
   }
 }
 
-// Pages for games that can be played on the site (projects with `embed`).
-export function getPlayMeta(slug) {
-  const project = projects.find((entry) => entry.slug === slug && entry.embed)
+// Pages for demos shown on the site: playable games and circuit board viewers.
+export function getDemoMeta(path) {
+  const project = projects.find((entry) => demoPath(entry) === path)
   if (!project) return null
-  return {
-    path: `/play/${project.slug}`,
-    title: `Sahil Dasari | Play ${project.title}`,
-    description: `Play ${project.title} in your browser. ${project.description}`,
-  }
+  return project.embed
+    ? {
+        path,
+        title: `Sahil Dasari | Play ${project.title}`,
+        description: `Play ${project.title} in your browser. ${project.description}`,
+      }
+    : {
+        path,
+        title: `Sahil Dasari | ${project.title} PCB`,
+        description: `Pan and zoom the ${project.title} circuit board in your browser. ${project.description}`,
+      }
 }
 
 export const notFoundMeta = {
@@ -80,6 +92,8 @@ export const notFoundMeta = {
 export function getRouteMeta(pageKey, pathname = '/') {
   const slug = pathname.split('/').filter(Boolean)[1]
   if (pageKey === 'blog-post') return getPostMeta(slug) ?? notFoundMeta
-  if (pageKey === 'play') return getPlayMeta(slug) ?? notFoundMeta
+  if (pageKey === 'play' || pageKey === 'pcb') {
+    return getDemoMeta(`/${pageKey}/${slug}`) ?? notFoundMeta
+  }
   return routes[pageKey] ?? notFoundMeta
 }

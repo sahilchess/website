@@ -11,8 +11,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { createServer } from 'vite'
-import { routes, site, getPostMeta, getPlayMeta } from '../src/data/pages/metadata.js'
+import { routes, site, getPostMeta, getDemoMeta } from '../src/data/pages/metadata.js'
 import {
+  demoPath,
   projects,
   projectCategories,
   getBuildingProjects,
@@ -284,6 +285,7 @@ export default function prerender() {
         { file: 'projects.html', routeKey: 'projects', meta: routes.projects },
         { file: 'about.html', routeKey: 'about', meta: routes.about },
         { file: 'find-me.html', routeKey: 'find-me', meta: routes['find-me'] },
+        { file: 'terminal.html', routeKey: 'terminal', meta: routes.terminal },
         { file: 'blog.html', routeKey: 'blog', meta: routes.blog },
         ...blogEntries.map((post) => ({
           file: `blog/${post.slug}.html`,
@@ -291,11 +293,12 @@ export default function prerender() {
           meta: getPostMeta(post.slug),
         })),
         ...projects
-          .filter((project) => project.embed)
-          .map((project) => ({
-            file: `play/${project.slug}.html`,
-            routeKey: 'play',
-            meta: getPlayMeta(project.slug),
+          .map(demoPath)
+          .filter(Boolean)
+          .map((path) => ({
+            file: `${path.slice(1)}.html`,
+            routeKey: path.split('/')[1],
+            meta: getDemoMeta(path),
           })),
       ]
 

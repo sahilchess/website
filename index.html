@@ -15,7 +15,8 @@
               ? 'light'
               : 'dark'
         // Seasonal styling layered on top of dark/light, picked by month and day:
-        // winter Dec 1 to Jan 5, spring Mar 20 to Apr 30, autumn Oct 1 to Nov 30.
+        // winter Dec 1 to Jan 5, spring Mar 20 to Apr 30, summer Jun 21 to Aug 31,
+        // autumn Oct 1 to Nov 30.
         var now = new Date()
         var day = (now.getMonth() + 1) * 100 + now.getDate()
         var season =
@@ -23,9 +24,11 @@
             ? 'winter'
             : day >= 320 && day <= 430
               ? 'spring'
-              : day >= 1001 && day <= 1130
-                ? 'autumn'
-                : ''
+              : day >= 621 && day <= 831
+                ? 'summer'
+                : day >= 1001 && day <= 1130
+                  ? 'autumn'
+                  : ''
         if (season) root.dataset.season = season
       } catch (e) {}
     </script>

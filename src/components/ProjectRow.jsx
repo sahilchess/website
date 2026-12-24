@@ -1,11 +1,14 @@
+import { demoPath } from '../data/pages/projects'
+
 // One project in a list: title and description link to the repo, with an optional
-// hours badge by the title and a tag, last-push note, and demo button on the right.
+// hours badge by the title, the latest commit message under the description, and
+// a tag, last-push note, and demo button on the right.
 // Used by the home and projects pages.
-export default function ProjectRow({ project, hours, tag, updated, ...itemProps }) {
+export default function ProjectRow({ project, commit, hours, tag, updated, ...itemProps }) {
   const demoLabel = project.linkLabel ?? 'try'
-  // Embedded games open on the site; every other demo opens in a new tab.
-  const demoLink = project.embed
-    ? { href: `/play/${project.slug}` }
+  // Games and boards open on the site; every other demo opens in a new tab.
+  const demoLink = demoPath(project)
+    ? { href: demoPath(project) }
     : { href: project.link, rel: 'noreferrer', target: '_blank' }
 
   return (
@@ -22,6 +25,12 @@ export default function ProjectRow({ project, hours, tag, updated, ...itemProps 
             ) : null}
           </span>
           <span className="link-desc">{project.description}</span>
+          {commit !== undefined ? (
+            // A blank line holds the row's height until GitHub answers.
+            <span className="project-commit" title={commit}>
+              {commit ? `latest: ${commit}` : '\u00a0'}
+            </span>
+          ) : null}
         </a>
         <span className="project-side">
           {tag ? <span className="project-tag">{tag}</span> : null}

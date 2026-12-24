@@ -2,11 +2,12 @@ import PageHeader from '../components/PageHeader'
 import ProjectRow from '../components/ProjectRow'
 import { homePageData, homeSections } from '../data/pages/home'
 import { getBuildingProjects, getFeaturedProjects } from '../data/pages/projects'
-import { useRepoActivity } from '../lib/github'
+import { useLatestCommits, useRepoActivity } from '../lib/github'
 import { useHackatime } from '../lib/hackatime'
 
 export default function HomePage() {
   const pushedAgo = useRepoActivity()
+  const latestCommit = useLatestCommits()
   const { total, streak, hoursFor } = useHackatime()
   const building = getBuildingProjects()
   const featured = getFeaturedProjects().filter(
@@ -15,6 +16,17 @@ export default function HomePage() {
 
   return (
     <div className="home-page-shell">
+      {/* Decorative copper traces that draw themselves in beside the title. */}
+      <svg className="hero-traces" viewBox="0 0 360 150" aria-hidden="true">
+        <path d="M360 24H250L226 48H150" pathLength="1" />
+        <path d="M360 54H270L246 78H90" pathLength="1" />
+        <path d="M360 84H300L270 114H190" pathLength="1" />
+        <path d="M360 114H330L306 138H240" pathLength="1" />
+        <circle cx="144" cy="48" r="5" />
+        <circle cx="84" cy="78" r="5" />
+        <circle cx="184" cy="114" r="5" />
+        <circle cx="234" cy="138" r="5" />
+      </svg>
       <PageHeader description={homePageData.description} title={homePageData.title} />
       {/* Live from Hackatime. A blank line holds the space until it answers. */}
       <p className="home-stats">
@@ -28,6 +40,7 @@ export default function HomePage() {
           <ul className="project-list">
             {building.map((project, index) => (
               <ProjectRow
+                commit={latestCommit(project) ?? ''}
                 data-revealed
                 hours={hoursFor(project)}
                 key={project.slug}

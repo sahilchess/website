@@ -6,7 +6,7 @@ import {
   projects,
   projectsPageData,
 } from '../data/pages/projects'
-import { useRepoActivity } from '../lib/github'
+import { useLatestCommits, useRepoActivity } from '../lib/github'
 import { useHackatime } from '../lib/hackatime'
 import { navigate } from '../lib/navigate'
 
@@ -20,6 +20,7 @@ function ProjectList({ items }) {
   const [revealed, setRevealed] = useState(() => new Map())
   const listRef = useRef(null)
   const pushedAgo = useRepoActivity()
+  const latestCommit = useLatestCommits()
   const { hoursFor } = useHackatime()
 
   useEffect(() => {
@@ -54,6 +55,7 @@ function ProjectList({ items }) {
     <ul className="project-list" ref={listRef}>
       {items.map((project) => (
         <ProjectRow
+          commit={project.building ? (latestCommit(project) ?? '') : undefined}
           data-revealed={revealed.has(project.slug)}
           data-slug={project.slug}
           hours={hoursFor(project)}
