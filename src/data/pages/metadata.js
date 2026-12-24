@@ -1,6 +1,7 @@
 // Per-route metadata shared by the app (client-side navigation) and the
 // build-time prerender in scripts/prerender.js (what crawlers and AI agents see).
 import { blogEntries } from '../blogPages/index.js'
+import { projects } from './projects.js'
 
 export const site = {
   url: 'https://sahildasari.dev',
@@ -9,6 +10,8 @@ export const site = {
   imageAlt: 'Sahil Dasari, student and hardware maker',
   github: 'https://github.com/sahilchess',
   itch: 'https://sahilchess.itch.io',
+  // Hackatime user (the Slack member ID), used for the public coding-time stats.
+  hackatime: 'U05D9BJD4UC',
 }
 
 export const routes = {
@@ -55,6 +58,17 @@ export function getPostMeta(slug) {
   }
 }
 
+// Pages for games that can be played on the site (projects with `embed`).
+export function getPlayMeta(slug) {
+  const project = projects.find((entry) => entry.slug === slug && entry.embed)
+  if (!project) return null
+  return {
+    path: `/play/${project.slug}`,
+    title: `Sahil Dasari | Play ${project.title}`,
+    description: `Play ${project.title} in your browser. ${project.description}`,
+  }
+}
+
 export const notFoundMeta = {
   path: null,
   title: 'Sahil Dasari | Not Found',
@@ -64,9 +78,8 @@ export const notFoundMeta = {
 
 // Resolves metadata for the page the app is currently showing.
 export function getRouteMeta(pageKey, pathname = '/') {
-  if (pageKey === 'blog-post') {
-    const slug = pathname.split('/').filter(Boolean)[1]
-    return getPostMeta(slug) ?? notFoundMeta
-  }
+  const slug = pathname.split('/').filter(Boolean)[1]
+  if (pageKey === 'blog-post') return getPostMeta(slug) ?? notFoundMeta
+  if (pageKey === 'play') return getPlayMeta(slug) ?? notFoundMeta
   return routes[pageKey] ?? notFoundMeta
 }

@@ -2,6 +2,13 @@
 // Ordered roughly by how much went into them. `featured` items surface on the
 // home page, `building` items show up under "building".
 //
+// Logged hours come from Hackatime and are matched by repo name, ignoring case
+// and punctuation. If a project was also tracked under other names, list them
+// in `hackatime`.
+//
+// A project with `embed` is playable on the site: its demo button opens
+// /play/<slug> instead of leaving for itch.io.
+//
 // Every project should either have a live thing to look at (`link`) or a repo
 // that actually documents the build. If a demo goes down, drop the `link` or
 // pull the project.
@@ -24,6 +31,29 @@ const kicanvas = (path) =>
 
 export const projects = [
   // ---- hardware ----
+  {
+    slug: 'pokemon-hackpad',
+    title: 'Pokemon Hackpad',
+    category: 'hardware',
+    featured: true,
+    description:
+      '5-key macropad with a rotary encoder and an oled. pcb in kicad, case in onshape, qmk firmware. built and working.',
+    repoUrl: 'https://github.com/sahilchess/Pokemon-Hackpad',
+    hackatime: ['Pokemon Hackpad Phantom'],
+    link: 'https://sahilchess.github.io/Pokemon-Hackpad/',
+    linkLabel: 'see it',
+  },
+  {
+    slug: 'pokemon-devboard',
+    title: 'Pokemon Devboard',
+    category: 'hardware',
+    description:
+      'the arduino shape, but with an rp2040 inside. 16mb flash, usb-c, swd header, every gpio broken out.',
+    repoUrl: 'https://github.com/sahilchess/Pokemon-Devboard',
+    hackatime: ['The-Pikachu-Devboard'],
+    link: kicanvas('Pokemon-Devboard/tree/main/PCB_DESIGN'),
+    linkLabel: 'view pcb',
+  },
   {
     slug: 'teeter',
     title: 'Teeter',
@@ -62,17 +92,6 @@ export const projects = [
     linkLabel: 'view pcb',
   },
   {
-    slug: 'pokemon-hackpad',
-    title: 'Pokemon Hackpad',
-    category: 'hardware',
-    featured: true,
-    description:
-      '5-key macropad with a rotary encoder and an oled. pcb in kicad, case in onshape, qmk firmware. built and working.',
-    repoUrl: 'https://github.com/sahilchess/Pokemon-Hackpad',
-    link: 'https://sahilchess.github.io/Pokemon-Hackpad/',
-    linkLabel: 'see it',
-  },
-  {
     slug: 'the-flying-charizard',
     title: 'The Flying Charizard',
     category: 'hardware',
@@ -81,16 +100,6 @@ export const projects = [
       'flight controller on an stm32f722 with a bmp390 barometer, imu, sd card, and lipo charging. charizard art etched into the copper.',
     repoUrl: 'https://github.com/sahilchess/The-Flying-Charizard',
     link: kicanvas('The-Flying-Charizard/tree/main/hardware'),
-    linkLabel: 'view pcb',
-  },
-  {
-    slug: 'pokemon-devboard',
-    title: 'Pokemon Devboard',
-    category: 'hardware',
-    description:
-      'the arduino shape, but with an rp2040 inside. 16mb flash, usb-c, swd header, every gpio broken out.',
-    repoUrl: 'https://github.com/sahilchess/Pokemon-Devboard',
-    link: kicanvas('Pokemon-Devboard/tree/main/PCB_DESIGN'),
     linkLabel: 'view pcb',
   },
   {
@@ -104,14 +113,6 @@ export const projects = [
     linkLabel: 'view pcb',
   },
   {
-    slug: 'poke-ornament',
-    title: 'Poké Ornament',
-    category: 'hardware',
-    description:
-      'a poké ball christmas ornament with 8 leds chasing around it, driven by a 555 timer and a 4017 counter. no microcontroller.',
-    repoUrl: 'https://github.com/sahilchess/poke-ornament',
-  },
-  {
     slug: 'dino-game',
     title: 'Dino Game',
     category: 'hardware',
@@ -120,6 +121,14 @@ export const projects = [
     repoUrl: 'https://github.com/sahilchess/dino_game',
     link: 'https://cdn.hackclub.com/01a156c1-c090-7db8-8c1f-4b98d3bdbec0/dino%20game%20demo.mov',
     linkLabel: 'video',
+  },
+  {
+    slug: 'poke-ornament',
+    title: 'Poké Ornament',
+    category: 'hardware',
+    description:
+      'a poké ball christmas ornament with 8 leds chasing around it, driven by a 555 timer and a 4017 counter. no microcontroller.',
+    repoUrl: 'https://github.com/sahilchess/poke-ornament',
   },
   {
     slug: 'pokemon-usb-hub',
@@ -143,6 +152,7 @@ export const projects = [
     description:
       'caster wheel and sign post assemblies modeled in onshape while practicing for the engineering cad event.',
     repoUrl: 'https://github.com/sahilchess/Test-1-2-Engineering-Cad',
+    hackatime: ['caster wheel', 'Small Sign Post'],
     link: 'https://cad.onshape.com/documents/15546124fb0415551d507463/w/7b8547bb61835b9a8b5694c2/e/f76a422f916789b7afd08901',
     linkLabel: 'onshape',
   },
@@ -156,6 +166,11 @@ export const projects = [
     description:
       'chess in godot 4 with every rule in, from en passant to the fifty move rule. play the computer, a friend online with a room code, or someone next to you.',
     repoUrl: 'https://github.com/sahilchess/GodotChess',
+    hackatime: ['chess king♟️👑', 'CursedChess', 'sahilchess'],
+    // Makes the game playable on the site at /play/godotchess. `upload` is the
+    // id in itch.io's "Embed game" link; it changes if the build is re-uploaded
+    // as a new file, so update it then.
+    embed: { upload: 21768161, width: 900, height: 900 },
     link: 'https://sahilchess.itch.io/godot-chess',
     linkLabel: 'play',
   },
@@ -166,6 +181,7 @@ export const projects = [
     description:
       'my first real game. a platformer through fruit levels with slimes patrolling and power-ups to grab.',
     repoUrl: 'https://github.com/sahilchess/Fruity-Frenzy',
+    hackatime: ['awesome-game'],
     link: 'https://sahilchess.itch.io/fruity-frenzy',
     linkLabel: 'play',
   },
@@ -185,6 +201,7 @@ export const projects = [
     category: 'games',
     description: 'whack-a-mole, except it is stelle popping up. one key to play, made for onekey.',
     repoUrl: 'https://github.com/sahilchess/WhackAStelle',
+    hackatime: ['onekey project 1'],
     link: 'https://sahilchess.itch.io/whack-a-stelle',
     linkLabel: 'play',
   },
@@ -195,6 +212,7 @@ export const projects = [
     description:
       'a fabric mod for minecraft 1.21 that adds computers, phones, and a frankly unreasonable amount of curry. made for hackcraft.',
     repoUrl: 'https://github.com/sahilchess/hackcraft',
+    hackatime: ['Hackcraft-Mod-1.21.X'],
     link: 'https://modrinth.com/mod/new-misc-items',
     linkLabel: 'modrinth',
   },
@@ -226,6 +244,7 @@ export const projects = [
     description:
       'a pokémon desktop in the browser with draggable windows, a live clock, and a team tracker app. plain html, css, and js.',
     repoUrl: 'https://github.com/sahilchess/Pokemon-Web-OS',
+    hackatime: ['Pokemon-Web-S'],
     link: 'https://sahilchess.github.io/Pokemon-Web-OS/',
     linkLabel: 'open',
   },

@@ -13,6 +13,7 @@ import {
   FindMePage,
   BlogPage,
   BlogPostPage,
+  PlayPage,
 } from './pages'
 
 const pageMap = {
@@ -22,12 +23,13 @@ const pageMap = {
   'find-me': FindMePage,
   blog: BlogPage,
   'blog-post': BlogPostPage,
+  play: PlayPage,
 }
 
 // There is no document during the build-time prerender.
 const root = typeof document === 'undefined' ? null : document.documentElement
 
-// Splits a URL such as /blog/my-post or /projects?tab=games into what the app renders from.
+// Splits a URL such as /play/godotchess or /projects?tab=games into what the app renders from.
 function parseRoute(url) {
   const { pathname, search } = new URL(url, 'https://sahildasari.dev')
   // Prerendered files are served as /projects.html etc. on some hosts.
@@ -130,7 +132,8 @@ export default function App({ url }) {
 
   return (
     <main className="app-shell">
-      <SeasonParticles season={season} />
+      {/* Nothing falls across a game while it is being played. */}
+      <SeasonParticles season={route.page === 'play' ? '' : season} />
       {/* Shared sidebar stays mounted across all routes. */}
       <SiteNav
         currentPage={route.page}

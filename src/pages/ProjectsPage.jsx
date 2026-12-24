@@ -7,6 +7,7 @@ import {
   projectsPageData,
 } from '../data/pages/projects'
 import { useRepoActivity } from '../lib/github'
+import { useHackatime } from '../lib/hackatime'
 import { navigate } from '../lib/navigate'
 
 const categoryLabels = Object.fromEntries(
@@ -19,6 +20,7 @@ function ProjectList({ items }) {
   const [revealed, setRevealed] = useState(() => new Map())
   const listRef = useRef(null)
   const pushedAgo = useRepoActivity()
+  const { hoursFor } = useHackatime()
 
   useEffect(() => {
     function revealVisible() {
@@ -54,6 +56,7 @@ function ProjectList({ items }) {
         <ProjectRow
           data-revealed={revealed.has(project.slug)}
           data-slug={project.slug}
+          hours={hoursFor(project)}
           key={project.slug}
           project={project}
           style={{ '--row-index': revealed.get(project.slug) ?? 0 }}

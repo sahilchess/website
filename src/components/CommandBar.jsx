@@ -36,8 +36,8 @@ function buildCommands({ theme, onSeason, onToggleTheme }) {
       .map((project) => ({
         verb: project.linkLabel ?? 'try',
         label: project.title,
-        hint: host(project.link),
-        run: openTab(project.link),
+        hint: project.embed ? 'here' : host(project.link),
+        run: project.embed ? () => navigate(`/play/${project.slug}`) : openTab(project.link),
       })),
     ...projects.map((project) => ({
       verb: 'repo',

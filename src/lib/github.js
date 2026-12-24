@@ -1,16 +1,10 @@
-import { useEffect, useState } from 'react'
 import { site } from '../data/pages/metadata'
+import { createSessionData } from './sessionData'
 
-const CACHE_KEY = 'repo-activity'
-let request
-
-// One request covers every repo's last push. It is shared by all pages and cached
-// for the browser session; if GitHub can't be reached the site just shows nothing.
-function loadActivity() {
-  request ??= (async () => {
-    const cached = sessionStorage.getItem(CACHE_KEY)
-    if (cached) return JSON.parse(cached)
-
+// One request covers every repo's last push.
+const useActivity = createSessionData(
+  'repo-activity',
+  async () => {
     const user = site.github.split('/').pop()
     const response = await fetch(
       `https://api.github.com/users/${user}/repos?per_page=100&sort=pushed`,
@@ -18,15 +12,12 @@ function loadActivity() {
     if (!response.ok) throw new Error(`GitHub answered ${response.status}`)
 
     const repos = await response.json()
-    const activity = Object.fromEntries(
+    return Object.fromEntries(
       repos.map((repo) => [repo.html_url.toLowerCase(), repo.pushed_at]),
     )
-    sessionStorage.setItem(CACHE_KEY, JSON.stringify(activity))
-    return activity
-  })().catch(() => ({}))
-
-  return request
-}
+  },
+  {},
+)
 
 function formatAge(pushedAt) {
   const days = Math.floor((Date.now() - new Date(pushedAt)) / 86_400_000)
@@ -40,15 +31,7 @@ function formatAge(pushedAt) {
 
 // Returns a lookup from a project to "pushed 2d ago", or undefined until GitHub answers.
 export function useRepoActivity() {
-  const [activity, setActivity] = useState({})
-
-  useEffect(() => {
-    let mounted = true
-    loadActivity().then((loaded) => mounted && setActivity(loaded))
-    return () => {
-      mounted = false
-    }
-  }, [])
+  const activity = useActivity()
 
   return (project) => {
     const pushedAt = activity[project.repoUrl.toLowerCase()]

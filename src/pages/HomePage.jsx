@@ -3,9 +3,11 @@ import ProjectRow from '../components/ProjectRow'
 import { homePageData, homeSections } from '../data/pages/home'
 import { getBuildingProjects, getFeaturedProjects } from '../data/pages/projects'
 import { useRepoActivity } from '../lib/github'
+import { useHackatime } from '../lib/hackatime'
 
 export default function HomePage() {
   const pushedAgo = useRepoActivity()
+  const { total, streak, hoursFor } = useHackatime()
   const building = getBuildingProjects()
   const featured = getFeaturedProjects().filter(
     (project) => !project.building,
@@ -14,6 +16,10 @@ export default function HomePage() {
   return (
     <div className="home-page-shell">
       <PageHeader description={homePageData.description} title={homePageData.title} />
+      {/* Live from Hackatime. A blank line holds the space until it answers. */}
+      <p className="home-stats">
+        {total ? `${total} logged on hackatime · ${streak} day streak` : '\u00a0'}
+      </p>
 
       <div className="home-columns">
         <section className="home-column">
@@ -23,6 +29,7 @@ export default function HomePage() {
             {building.map((project, index) => (
               <ProjectRow
                 data-revealed
+                hours={hoursFor(project)}
                 key={project.slug}
                 project={project}
                 style={{ '--row-index': index }}
@@ -40,6 +47,7 @@ export default function HomePage() {
             {featured.map((project, index) => (
               <ProjectRow
                 data-revealed
+                hours={hoursFor(project)}
                 key={project.slug}
                 project={project}
                 style={{ '--row-index': index }}

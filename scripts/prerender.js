@@ -11,7 +11,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { createServer } from 'vite'
-import { routes, site, getPostMeta } from '../src/data/pages/metadata.js'
+import { routes, site, getPostMeta, getPlayMeta } from '../src/data/pages/metadata.js'
 import {
   projects,
   projectCategories,
@@ -290,6 +290,13 @@ export default function prerender() {
           routeKey: 'blog-post',
           meta: getPostMeta(post.slug),
         })),
+        ...projects
+          .filter((project) => project.embed)
+          .map((project) => ({
+            file: `play/${project.slug}.html`,
+            routeKey: 'play',
+            meta: getPlayMeta(project.slug),
+          })),
       ]
 
       // A short-lived Vite server compiles the JSX so Node can render the pages.

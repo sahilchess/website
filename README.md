@@ -37,6 +37,8 @@ The site uses client-side path routes such as `/home`, `/projects`, `/blog`, and
 - **Command bar**: press `/` or `Ctrl+K` (or the `cmd: /` button in the nav) and type, for example `ssh projects`, `play chess`, `ls hardware`, or `theme`. The commands are built from the same data as the pages in `src/components/CommandBar.jsx`.
 - **Shareable project sections**: the open tab on the projects page lives in the URL, such as `/projects?tab=hardware`.
 - **Last push dates**: project rows show "pushed 2d ago" from one request to the public GitHub API (`src/lib/github.js`). If GitHub can't be reached, the notes are simply left out.
+- **Hackatime hours**: project rows show a "56h logged" badge and the home page shows the all-time total and streak, from one request to Hackatime's public stats (`src/lib/hackatime.js`). Time is matched to a project by its repo name; other names it was tracked under go in that project's `hackatime` list in `src/data/pages/projects.js`. Projects with under an hour logged show no badge.
+- **Playable games**: a project with an `embed` entry in `src/data/pages/projects.js` gets a page at `/play/<slug>` that runs the game through itch.io's embeddable player (`src/pages/PlayPage.jsx`), and its demo button opens that page instead of leaving the site. `upload` is the id from itch.io's "Embed game" link.
 - **Seasons**: an inline script in `index.html` sets `data-season` on `<html>` by date: winter (Dec 1 to Jan 5, snow), spring (Mar 20 to Apr 30, petals), and autumn (Oct 1 to Nov 30, leaves). Colors and particle shapes live in `src/index.css`; particle counts in `src/components/SeasonParticles.jsx`. Type `season spring` in the command bar to preview one.
 
 ## Page Data
