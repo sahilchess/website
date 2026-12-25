@@ -34,7 +34,7 @@ The site uses client-side path routes such as `/home`, `/projects`, `/terminal`,
 
 ## Features
 
-- **Command bar**: press `/` or `Ctrl+K` (or the `cmd: /` button in the nav) and type, for example `ssh projects`, `play chess`, `ls hardware`, or `theme`. The commands are built from the same data as the pages in `src/components/CommandBar.jsx`.
+- **Command bar**: press `/` or `Ctrl+K` (or the `cmd: /` button in the nav) and it lists the commands: `ssh`, `ls`, `play`, `view pcb`, `try`, `repo`, `open`, `mail`, `theme`, and `season`. Pick one to see what it can take, or just type, for example `ssh projects`, `play chess`, or `ls hardware`. The commands are built from the same data as the pages in `src/components/CommandBar.jsx`.
 - **Shareable project sections**: the open tab on the projects page lives in the URL, such as `/projects?tab=hardware`.
 - **Last push dates**: project rows show "pushed 2d ago" from one request to the public GitHub API (`src/lib/github.js`). If GitHub can't be reached, the notes are simply left out.
 - **Hackatime hours**: project rows show a "56h logged" badge and the home page shows the all-time total and streak, from one request to Hackatime's public stats (`src/lib/hackatime.js`). Time is matched to a project by its repo name; other names it was tracked under go in that project's `hackatime` list in `src/data/pages/projects.js`. Projects with under an hour logged show no badge.

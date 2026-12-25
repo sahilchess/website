@@ -8,6 +8,20 @@ import { seasonNames } from './SeasonParticles'
 const MAX_RESULTS = 8
 const seasons = [...seasonNames, 'off']
 
+// The verbs listed while the prompt is empty, in this order, with what each one does.
+const verbHelp = {
+  ssh: 'go to a page',
+  ls: 'list a project section',
+  play: 'play a game',
+  'view pcb': 'look at a board',
+  try: 'open a live demo',
+  repo: 'see the code on github',
+  open: 'open a link',
+  mail: '',
+  theme: 'switch light and dark',
+  season: 'preview a season',
+}
+
 const openTab = (href) => () => window.open(href, '_blank', 'noreferrer')
 const host = (href) => new URL(href).hostname.replace(/^www\./, '')
 
@@ -75,12 +89,23 @@ function search(commands, query) {
     .slice(0, MAX_RESULTS)
 }
 
+// The starting list: one row per verb. Picking a verb types it into the prompt,
+// unless it only has one command, which then just runs.
+function listVerbs(commands) {
+  return Object.entries(verbHelp).flatMap(([verb, hint]) => {
+    const matches = commands.filter((command) => command.verb === verb)
+    if (matches.length === 0) return []
+    return matches.length === 1 ? { ...matches[0], hint } : { verb, label: '', hint, fill: `${verb} ` }
+  })
+}
+
 // Terminal-style launcher, opened with / or ctrl+k (or the "cmd: /" button in the nav).
 // It is only mounted while open, so every open starts with an empty prompt.
 export default function CommandBar({ theme, onClose, onSeason, onToggleTheme }) {
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
-  const results = search(buildCommands({ theme, onSeason, onToggleTheme }), query)
+  const commands = buildCommands({ theme, onSeason, onToggleTheme })
+  const results = query.trim() ? search(commands, query) : listVerbs(commands)
 
   // Focus the prompt on open, and hand focus back to whatever had it
   // (usually the nav button) when the bar closes.
@@ -93,6 +118,12 @@ export default function CommandBar({ theme, onClose, onSeason, onToggleTheme }) 
   }, [opener])
 
   function run(command) {
+    if (command.fill) {
+      setQuery(command.fill)
+      setActive(0)
+      inputRef.current.focus()
+      return
+    }
     onClose()
     command.run()
   }
@@ -127,7 +158,7 @@ export default function CommandBar({ theme, onClose, onSeason, onToggleTheme }) 
             aria-label="Type a command"
             autoCapitalize="off"
             autoComplete="off"
-            placeholder="ssh projects"
+            placeholder="pick a command or type one"
             ref={inputRef}
             spellCheck={false}
             value={query}
